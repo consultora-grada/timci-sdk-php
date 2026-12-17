@@ -86,3 +86,7 @@ composer install && vendor/bin/phpunit
 ```
 
 Review the diff, add a line to `CHANGELOG.md` and tag the release. The CI regenerates from `openapi/` and fails if `src/` or `docs/` do not match, and runs the tests on the oldest and the newest supported PHP.
+
+## License
+
+[MIT](LICENSE). The license covers this client library only; using the Timci API is governed by the terms of service of your Timci account.

@@ -3,7 +3,7 @@
     "description": "PHP client for the Timci REST API (accounts receivable). Generated from the public OpenAPI contract.",
     "type": "library",
     "keywords": ["timci", "api", "sdk", "openapi", "accounts-receivable"],
-    "license": "proprietary",
+    "license": "MIT",
     "require": {
         "php": ">=8.2",
         "ext-curl": "*",
