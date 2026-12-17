@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest PHP the package supports and the newest.
+        php: ['8.2', '8.5']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, json, mbstring
+          tools: composer:v2
+      - run: composer validate --strict
+      - run: composer install --no-interaction --no-progress
+      - name: Syntax of every generated file
+        run: find src -name '*.php' -print0 | xargs -0 -n50 php -l | { ! grep -v '^No syntax errors'; }
+      - run: vendor/bin/phpunit
+
+  # The committed src/ and docs/ must be exactly what the generator produces from the contract
+  # in openapi/. It catches a hand edit and a generator that was changed without regenerating.
+  generated:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci --no-audit --no-fund
+      - run: scripts/regenerate.sh openapi/timci-openapi-public.json
+      - name: src/ and docs/ match the contract
+        run: git diff --exit-code -- src docs .openapi-generator

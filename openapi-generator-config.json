@@ -1,0 +1,8 @@
+{
+  "invokerPackage": "Grada\\TimciApi",
+  "composerVendorName": "grada",
+  "composerProjectName": "timci-api-client",
+  "apiPackage": "Api",
+  "modelPackage": "Model",
+  "srcBasePath": "src"
+}

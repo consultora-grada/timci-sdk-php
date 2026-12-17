@@ -1,0 +1,30 @@
+{
+    "name": "grada/timci-api-client",
+    "description": "PHP client for the Timci REST API (accounts receivable). Generated from the public OpenAPI contract.",
+    "type": "library",
+    "keywords": ["timci", "api", "sdk", "openapi", "accounts-receivable"],
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.2",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "guzzlehttp/guzzle": "^7.3",
+        "guzzlehttp/psr7": "^1.7 || ^2.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5 || ^11.0"
+    },
+    "autoload": {
+        "psr-4": { "Grada\\TimciApi\\": "src/" }
+    },
+    "autoload-dev": {
+        "psr-4": { "Grada\\TimciApi\\Tests\\": "tests/" }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

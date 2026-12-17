@@ -1,0 +1,9 @@
+# Files this repository writes by hand. The generator never overwrites them.
+composer.json
+README.md
+.gitignore
+.travis.yml
+git_push.sh
+phpunit.xml.dist
+.php-cs-fixer.dist.php
+test/**

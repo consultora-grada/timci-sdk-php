@@ -1,0 +1,8 @@
+{
+  "name": "timci-sdk-php-tooling",
+  "private": true,
+  "description": "Generator tooling only; the SDK itself is the PHP package (composer.json).",
+  "devDependencies": {
+    "@openapitools/openapi-generator-cli": "2.44.0"
+  }
+}
