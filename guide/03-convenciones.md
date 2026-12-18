@@ -93,6 +93,8 @@ Toda operación de listado (`listCustomers`, `listSales`...) recibe tres argumen
 | `range` | `[primera,última]`, desde cero, **ambas incluidas** | `'[0,24]'` = 25 filas |
 | `filter` | Objeto JSON, una condición por campo | vea abajo |
 
+`sort` admite **un solo criterio**: no existe el orden compuesto. Si manda varios pares, la API no da error y tampoco ordena por todos. Si necesita un orden por dos campos, ordene por el principal y desempate de su lado. Además, el orden entre filas con el mismo valor no está garantizado: para recorrer un listado por páginas sin repetir ni saltar filas, ordene por un campo que no se repita, como `createdAt`.
+
 Arme los tres con `json_encode` y nunca pelee con las comillas:
 
 ```php

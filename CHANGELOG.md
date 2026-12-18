@@ -2,6 +2,10 @@
 
 La versión del contrato `MAJOR.MINOR` es la del SDK; vea el README, sección *Versiones*.
 
+## 1.2.2 - 2026-12-18
+
+- **Documentación:** la guía de convenciones aclara que `sort` admite un solo criterio, que no hay orden compuesto y que el orden entre filas iguales no está garantizado.
+
 ## 1.2.1 - 2026-12-18
 
 - **Documentación:** se quita del README y de la guía de autenticación lo que decía sobre cambiar o rotar la contraseña. Ese procedimiento todavía no está definido.
