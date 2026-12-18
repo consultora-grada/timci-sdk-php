@@ -18,7 +18,7 @@ All URIs are relative to https://api.timci.global, except if the operation defin
 ## `downloadCurrentAccountStatementPdf()`
 
 ```php
-downloadCurrentAccountStatementPdf($tenant_id, $customer_id, $currency_id)
+downloadCurrentAccountStatementPdf($tenant_id, $customer_id, $currency_id): \SplFileObject
 ```
 
 Download current-account statement PDF
@@ -45,7 +45,8 @@ $customer_id = 'customer_id_example'; // string
 $currency_id = 'currency_id_example'; // string
 
 try {
-    $apiInstance->downloadCurrentAccountStatementPdf($tenant_id, $customer_id, $currency_id);
+    $result = $apiInstance->downloadCurrentAccountStatementPdf($tenant_id, $customer_id, $currency_id);
+    print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CurrentAccountsApi->downloadCurrentAccountStatementPdf: ', $e->getMessage(), PHP_EOL;
 }
@@ -61,7 +62,7 @@ try {
 
 ### Return type
 
-void (empty response body)
+**\SplFileObject**
 
 ### Authorization
 
@@ -70,7 +71,7 @@ void (empty response body)
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`
+- **Accept**: `application/pdf`, `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)

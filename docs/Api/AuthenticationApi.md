@@ -128,7 +128,7 @@ No authorization required
 ## `logout()`
 
 ```php
-logout($logout_request): mixed
+logout($logout_request)
 ```
 
 Log out
@@ -151,8 +151,7 @@ $apiInstance = new Grada\TimciApi\Api\AuthenticationApi(
 $logout_request = new \Grada\TimciApi\Model\LogoutRequest(); // \Grada\TimciApi\Model\LogoutRequest
 
 try {
-    $result = $apiInstance->logout($logout_request);
-    print_r($result);
+    $apiInstance->logout($logout_request);
 } catch (Exception $e) {
     echo 'Exception when calling AuthenticationApi->logout: ', $e->getMessage(), PHP_EOL;
 }
@@ -166,7 +165,7 @@ try {
 
 ### Return type
 
-**mixed**
+void (empty response body)
 
 ### Authorization
 
@@ -175,7 +174,7 @@ No authorization required
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
-- **Accept**: `application/json`
+- **Accept**: Not defined
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)

@@ -17,7 +17,7 @@ All URIs are relative to https://api.timci.global, except if the operation defin
 ## `activateCountry()`
 
 ```php
-activateCountry($tenant_id, $id, $idempotency_key): mixed
+activateCountry($tenant_id, $id, $idempotency_key)
 ```
 
 Activate a country
@@ -46,8 +46,7 @@ $id = 'id_example'; // string
 $idempotency_key = 'idempotency_key_example'; // string | Required on this write route. A client-generated key (1 to 255 printable ASCII characters, UUID recommended), reused only to retry the same request. Valid 24 hours, per tenant and user. Errors: 400 IDEMPOTENCY_KEY_REQUIRED / IDEMPOTENCY_KEY_INVALID, 422 IDEMPOTENCY_KEY_MISMATCH, 409 IDEMPOTENCY_IN_PROGRESS (retry later with the same key), 409 IDEMPOTENCY_RESPONSE_UNAVAILABLE (do not retry). A replayed response carries `Idempotent-Replayed: true`.
 
 try {
-    $result = $apiInstance->activateCountry($tenant_id, $id, $idempotency_key);
-    print_r($result);
+    $apiInstance->activateCountry($tenant_id, $id, $idempotency_key);
 } catch (Exception $e) {
     echo 'Exception when calling CountriesApi->activateCountry: ', $e->getMessage(), PHP_EOL;
 }
@@ -63,7 +62,7 @@ try {
 
 ### Return type
 
-**mixed**
+void (empty response body)
 
 ### Authorization
 
@@ -145,7 +144,7 @@ try {
 ## `deactivateCountry()`
 
 ```php
-deactivateCountry($tenant_id, $id, $idempotency_key): mixed
+deactivateCountry($tenant_id, $id, $idempotency_key)
 ```
 
 Deactivate a country
@@ -174,8 +173,7 @@ $id = 'id_example'; // string
 $idempotency_key = 'idempotency_key_example'; // string | Required on this write route. A client-generated key (1 to 255 printable ASCII characters, UUID recommended), reused only to retry the same request. Valid 24 hours, per tenant and user. Errors: 400 IDEMPOTENCY_KEY_REQUIRED / IDEMPOTENCY_KEY_INVALID, 422 IDEMPOTENCY_KEY_MISMATCH, 409 IDEMPOTENCY_IN_PROGRESS (retry later with the same key), 409 IDEMPOTENCY_RESPONSE_UNAVAILABLE (do not retry). A replayed response carries `Idempotent-Replayed: true`.
 
 try {
-    $result = $apiInstance->deactivateCountry($tenant_id, $id, $idempotency_key);
-    print_r($result);
+    $apiInstance->deactivateCountry($tenant_id, $id, $idempotency_key);
 } catch (Exception $e) {
     echo 'Exception when calling CountriesApi->deactivateCountry: ', $e->getMessage(), PHP_EOL;
 }
@@ -191,7 +189,7 @@ try {
 
 ### Return type
 
-**mixed**
+void (empty response body)
 
 ### Authorization
 

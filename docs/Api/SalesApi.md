@@ -83,7 +83,7 @@ try {
 ## `deleteSale()`
 
 ```php
-deleteSale($idempotency_key, $tenant_id, $id): mixed
+deleteSale($idempotency_key, $tenant_id, $id)
 ```
 
 Delete a sale (draft)
@@ -112,8 +112,7 @@ $tenant_id = 'tenant_id_example'; // string
 $id = 'id_example'; // string
 
 try {
-    $result = $apiInstance->deleteSale($idempotency_key, $tenant_id, $id);
-    print_r($result);
+    $apiInstance->deleteSale($idempotency_key, $tenant_id, $id);
 } catch (Exception $e) {
     echo 'Exception when calling SalesApi->deleteSale: ', $e->getMessage(), PHP_EOL;
 }
@@ -129,7 +128,7 @@ try {
 
 ### Return type
 
-**mixed**
+void (empty response body)
 
 ### Authorization
 
@@ -275,7 +274,7 @@ try {
 ## `registerSale()`
 
 ```php
-registerSale($idempotency_key, $tenant_id, $id, $fx_rate_input): mixed
+registerSale($idempotency_key, $tenant_id, $id, $fx_rate_input)
 ```
 
 Register a sale
@@ -305,8 +304,7 @@ $id = 'id_example'; // string
 $fx_rate_input = new \Grada\TimciApi\Model\FxRateInput(); // \Grada\TimciApi\Model\FxRateInput
 
 try {
-    $result = $apiInstance->registerSale($idempotency_key, $tenant_id, $id, $fx_rate_input);
-    print_r($result);
+    $apiInstance->registerSale($idempotency_key, $tenant_id, $id, $fx_rate_input);
 } catch (Exception $e) {
     echo 'Exception when calling SalesApi->registerSale: ', $e->getMessage(), PHP_EOL;
 }
@@ -323,7 +321,7 @@ try {
 
 ### Return type
 
-**mixed**
+void (empty response body)
 
 ### Authorization
 
@@ -405,7 +403,7 @@ try {
 ## `updateSale()`
 
 ```php
-updateSale($idempotency_key, $tenant_id, $id, $update_sale_request): mixed
+updateSale($idempotency_key, $tenant_id, $id, $update_sale_request)
 ```
 
 Update a sale
@@ -435,8 +433,7 @@ $id = 'id_example'; // string
 $update_sale_request = new \Grada\TimciApi\Model\UpdateSaleRequest(); // \Grada\TimciApi\Model\UpdateSaleRequest
 
 try {
-    $result = $apiInstance->updateSale($idempotency_key, $tenant_id, $id, $update_sale_request);
-    print_r($result);
+    $apiInstance->updateSale($idempotency_key, $tenant_id, $id, $update_sale_request);
 } catch (Exception $e) {
     echo 'Exception when calling SalesApi->updateSale: ', $e->getMessage(), PHP_EOL;
 }
@@ -453,7 +450,7 @@ try {
 
 ### Return type
 
-**mixed**
+void (empty response body)
 
 ### Authorization
 
