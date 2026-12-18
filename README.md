@@ -30,7 +30,7 @@ Recibirá un correo y una contraseña de un **usuario de sistema**, uno por inte
 - **Puede**: clientes y contactos, el catálogo comercial, ventas, débitos, créditos, cobros, suscripciones, cuentas corrientes, documentos, y consultar impuestos, países, monedas, tipos de documento y los datos de su organización.
 - **No puede**: cambiar los datos de su propia organización, sus opciones de cobro ni sus políticas monetarias; ver rebotes de correo ni alertas; administrar usuarios, roles ni organizaciones. Esas llamadas responden `403`.
 
-Si necesita algo que el rol no da, pídaselo a Timci; no busque un rodeo. La API no tiene una operación para cambiar la contraseña: guárdela en un gestor de secretos o en una variable de entorno (nunca en el repositorio) y pida una nueva a Timci si cree que se filtró o cuando quiera rotarla.
+Si necesita algo que el rol no da, pídaselo a Timci; no busque un rodeo. Guarde la contraseña en un gestor de secretos o en una variable de entorno, nunca en el repositorio.
 
 ## Instalación
 
