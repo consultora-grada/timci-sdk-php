@@ -3,9 +3,9 @@
 declare(strict_types=1);
 
 /*
- * Create a customer. Every id the body asks for comes from a list call, so first we look them up.
+ * Crear un cliente. Cada id que pide el cuerpo sale de un listado, así que primero los buscamos.
  *
- *   php examples/02-create-customer.php
+ *   php examples/02-crear-cliente.php
  */
 
 use Grada\TimciApi\Api\CountriesApi;
@@ -17,9 +17,9 @@ use Grada\TimciApi\Api\PriceListsApi;
 use Grada\TimciApi\Model\CreateCustomerRequest;
 use Grada\TimciApi\Model\CustomerContactInput;
 
-require __DIR__ . '/_bootstrap.php'; // gives $config and $tenantId
+require __DIR__ . '/_bootstrap.php'; // aporta $config y $tenantId
 
-// Your organization is also the "entity" that owns the customer. Its own data holds the defaults.
+// Su organización es también la "entidad" dueña del cliente. Sus propios datos guardan los valores por defecto.
 $entity = (new EntitiesApi(null, $config))->getEntity(tenant_id: $tenantId, id: $tenantId);
 $country = (new CountriesApi(null, $config))->listCountries(tenant_id: $tenantId, range: '[0,0]')[0];
 $currency = (new CurrenciesApi(null, $config))->listCurrencies(tenant_id: $tenantId, range: '[0,0]')[0];
@@ -27,33 +27,33 @@ $documentType = (new DocumentTypesApi(null, $config))->listDocumentTypes(tenant_
 $priceList = (new PriceListsApi(null, $config))->listPriceLists(tenant_id: $tenantId, entity_id: $tenantId, range: '[0,0]')[0];
 
 $body = new CreateCustomerRequest([
-    'name' => 'Acme S.A.',                           // the name shown on documents
+    'name' => 'Acme S.A.',                           // el nombre que se muestra en los documentos
     'address' => 'Av. Siempre Viva 742',
     'person_type' => CreateCustomerRequest::PERSON_TYPE_LEGAL_PERSON,
-    'document_type_id' => $documentType->getId(),      // kind of tax id (from listDocumentTypes)
-    'document_number' => '30-12345678-9',             // the tax id itself
-    'country_id' => $country->getId(),                // from listCountries
-    'entity_id' => $tenantId,                         // the organization that owns the customer: your tenant
-    'price_list_id' => $priceList->getId(),            // the price list this customer buys with
-    'default_currency_id' => $currency->getId(),       // currency used when none is chosen
-    'default_payment_term_days' => 30,                  // days from the sale date to the due date
+    'document_type_id' => $documentType->getId(),      // tipo de identificación fiscal (de listDocumentTypes)
+    'document_number' => '30-12345678-9',             // la identificación fiscal en sí
+    'country_id' => $country->getId(),                // de listCountries
+    'entity_id' => $tenantId,                         // la organización dueña del cliente: su tenant
+    'price_list_id' => $priceList->getId(),            // la lista de precios con la que compra este cliente
+    'default_currency_id' => $currency->getId(),       // moneda que se usa cuando no se elige otra
+    'default_payment_term_days' => 30,                  // días desde la fecha de la venta hasta el vencimiento
     'default_overdue_notification_policy_key' => $entity->getDefaultOverdueNotificationPolicyKey(),
     'is_active' => true,
     'contacts' => [
         new CustomerContactInput([
             'name' => 'Ana Pérez',
             'email' => 'ana@acme.example',
-            'notify_sales' => true,                   // she receives the sale documents by email
+            'notify_sales' => true,                   // recibe por correo los documentos de las ventas
         ]),
     ],
 ]);
 
 $created = (new CustomersApi(null, $config))->createCustomer(
     tenant_id: $tenantId,
-    idempotency_key: newIdempotencyKey(), // one new key per creation; see guide/04-idempotency.md
+    idempotency_key: newIdempotencyKey(), // una clave nueva por cada creación; vea guide/04-idempotencia.md
     create_customer_request: $body,
 );
 
-// Creating answers only the id. Read the customer to see all of it.
+// Crear responde solo el id. Lea el cliente para verlo completo.
 $customer = (new CustomersApi(null, $config))->getCustomer(tenant_id: $tenantId, id: $created->getId());
-echo 'Created: ' . $customer->getName() . ' (' . $customer->getId() . ")\n";
+echo 'Creado: ' . $customer->getName() . ' (' . $customer->getId() . ")\n";

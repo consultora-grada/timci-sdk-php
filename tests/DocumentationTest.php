@@ -10,7 +10,7 @@ use ReflectionClass;
 use ReflectionMethod;
 
 /**
- * The hand-written documentation (README.md and guide/) must not lie: every link points to a file that
+ * The hand-written documentation (README.md, guide/ and the scripts of examples/) must not lie: every link points to a file that
  * exists, every PHP snippet is valid, every model array uses keys the model accepts (a camelCase key is
  * dropped silently by the SDK) and every call with named arguments uses names the method has.
  */
@@ -28,6 +28,17 @@ final class DocumentationTest extends TestCase
         }
 
         return $pages;
+    }
+
+    /** @return array<string, array{string}> the pages plus the example scripts (also checked: they are documentation) */
+    public static function pagesAndExamples(): array
+    {
+        $examples = [];
+        foreach (glob(self::ROOT . '/examples/*.php') ?: [] as $file) {
+            $examples[substr($file, strlen(self::ROOT) + 1)] = [$file];
+        }
+
+        return self::pages() + $examples;
     }
 
     #[DataProvider('pages')]
@@ -61,7 +72,7 @@ final class DocumentationTest extends TestCase
         $this->addToAssertionCount(1);
     }
 
-    #[DataProvider('pages')]
+    #[DataProvider('pagesAndExamples')]
     public function testModelArraysUseKeysTheModelAccepts(string $file): void
     {
         foreach (self::snippets($file) as $code) {
@@ -83,7 +94,7 @@ final class DocumentationTest extends TestCase
         $this->addToAssertionCount(1);
     }
 
-    #[DataProvider('pages')]
+    #[DataProvider('pagesAndExamples')]
     public function testNamedArgumentsExistInTheMethod(string $file): void
     {
         $methods = self::apiMethods();
@@ -108,9 +119,13 @@ final class DocumentationTest extends TestCase
         $this->addToAssertionCount(1);
     }
 
-    /** @return list<string> the PHP code blocks of a Markdown file */
+    /** @return list<string> the PHP code blocks of a Markdown file, or the whole code of a PHP script */
     private static function snippets(string $file): array
     {
+        if (str_ends_with($file, '.php')) {
+            return [(string) preg_replace('/^<\?php/', '', (string) file_get_contents($file))];
+        }
+
         preg_match_all('/```php\n(.*?)```/s', (string) file_get_contents($file), $matches);
 
         return $matches[1];

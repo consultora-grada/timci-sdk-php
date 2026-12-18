@@ -3,12 +3,12 @@
 declare(strict_types=1);
 
 /*
- * Register a payment received from a customer and apply it to the customer's open sales.
+ * Registrar un pago recibido de un cliente e imputarlo a las ventas abiertas del cliente.
  *
- *   php examples/04-collection.php
+ *   php examples/04-cobro.php
  *
- * "Allocating" a payment (imputar) means saying which open documents it pays. You can let the API
- * propose the allocation (oldest due date first), look at it, and then save it with the collection.
+ * "Imputar" un pago es decir qué documentos abiertos paga. Puede dejar que la API proponga la
+ * imputación (primero el vencimiento más antiguo), revisarla y recién entonces guardarla con el cobro.
  */
 
 use Grada\TimciApi\Api\CollectionsApi;
@@ -21,15 +21,15 @@ use Grada\TimciApi\Model\CreateCollectionRequest;
 use Grada\TimciApi\Model\FxRateInput;
 use Grada\TimciApi\Model\ProposeAllocationsRequest;
 
-require __DIR__ . '/_bootstrap.php'; // gives $config and $tenantId
+require __DIR__ . '/_bootstrap.php'; // aporta $config y $tenantId
 
 $customer = (new CustomersApi(null, $config))->listCustomers(tenant_id: $tenantId, range: '[0,0]')[0];
 $currencyId = $customer->getDefaultCurrencyId();
 $paymentOption = (new EntitiesApi(null, $config))->getEntity(tenant_id: $tenantId, id: $tenantId)->getPaymentOptions()[0];
 $today = date('Y-m-d');
-$amount = '1000.00'; // what the customer paid; a text with at most 2 decimals
+$amount = '1000.00'; // lo que pagó el cliente; un texto con 2 decimales como máximo
 
-// 1. Ask what the payment would do. Nothing is saved. Each line is one open document that would be paid.
+// 1. Pregunte qué haría el pago. No se guarda nada. Cada línea es un documento abierto que se pagaría.
 $proposal = (new CurrentAccountsApi(null, $config))->proposeAllocations(
     tenant_id: $tenantId,
     customer_id: $customer->getId(),
@@ -37,19 +37,19 @@ $proposal = (new CurrentAccountsApi(null, $config))->proposeAllocations(
     propose_allocations_request: new ProposeAllocationsRequest([
         'source_type' => 'collection',
         'amount' => $amount,
-        'as_of' => $today,                // the date of the collection you are about to save
+        'as_of' => $today,                // la fecha del cobro que está por guardar
     ]),
 );
 $allocations = [];
 foreach ($proposal->getLines() as $line) {
-    echo $line->getEntityTxnNumber() . ': pays ' . $line->getCashAmount() . ($line->getCloses() ? ' (closes it)' : '') . "\n";
+    echo $line->getEntityTxnNumber() . ': paga ' . $line->getCashAmount() . ($line->getCloses() ? ' (lo cancela)' : '') . "\n";
     $allocations[] = new AllocationInput([
-        'target_transaction_id' => $line->getTargetTransactionId(), // the sale or debit that gets paid
-        'amount' => $line->getCashAmount(),                       // how much of the payment goes to it
+        'target_transaction_id' => $line->getTargetTransactionId(), // la venta o el débito que se paga
+        'amount' => $line->getCashAmount(),                       // cuánto del pago se le imputa
     ]);
 }
 
-// 2. Create the collection as a draft, with those allocations.
+// 2. Cree el cobro como borrador, con esas imputaciones.
 $collectionsApi = new CollectionsApi(null, $config);
 $created = $collectionsApi->createCollection(
     tenant_id: $tenantId,
@@ -59,17 +59,17 @@ $created = $collectionsApi->createCollection(
         'currency_id' => $currencyId,
         'transaction_date' => $today,
         'amount' => $amount,
-        'payment_option_id' => $paymentOption->getId(), // how the customer paid (transfer, cash...), set up in your entity
+        'payment_option_id' => $paymentOption->getId(), // cómo pagó el cliente (transferencia, cheque...), configurado en su entidad
         'allocations' => $allocations,
     ]),
 );
 
-// 3. Register it, as with a sale.
+// 3. Regístrelo, igual que una venta.
 $quote = (new FxQuoteApi(null, $config))->getFxQuote(tenant_id: $tenantId, currency_id: $currencyId);
 $collectionsApi->registerCollection(
     idempotency_key: newIdempotencyKey(),
     tenant_id: $tenantId,
     id: $created->getId(),
-    fx_rate_input: new FxRateInput(['fxRate' => $quote->getFxRate(), 'fx_rate_as_of' => $quote->getFxRateAsOf()]),
+    fx_rate_input: new FxRateInput(['fx_rate' => $quote->getFxRate(), 'fx_rate_as_of' => $quote->getFxRateAsOf()]),
 );
-echo 'Collection registered: ' . $created->getId() . "\n";
+echo 'Cobro registrado: ' . $created->getId() . "\n";

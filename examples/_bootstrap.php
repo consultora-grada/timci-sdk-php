@@ -3,16 +3,16 @@
 declare(strict_types=1);
 
 /*
- * Shared setup of the examples in this folder (it is not an example itself).
+ * Preparación común de los ejemplos de esta carpeta (no es un ejemplo en sí).
  *
- * It reads four environment variables, logs in and leaves two things for the example that includes it:
- *   $config    the client configuration, already carrying the access token
- *   $tenantId  the organization (tenant) every call works on
+ * Lee cuatro variables de entorno, inicia sesión y deja dos cosas al ejemplo que la incluye:
+ *   $config    la configuración del cliente, que ya lleva el token de acceso
+ *   $tenantId  la organización (tenant) sobre la que trabajan todas las llamadas
  *
- *   TIMCI_EMAIL      the email of your system user
- *   TIMCI_PASSWORD   its password
- *   TIMCI_TENANT_ID  (optional) the organization id; when missing, the first one the user can use
- *   TIMCI_API_URL    (optional) the API origin; default https://api.timci.global (no /v1 at the end)
+ *   TIMCI_EMAIL      el correo de su usuario de sistema
+ *   TIMCI_PASSWORD   su contraseña
+ *   TIMCI_TENANT_ID  (opcional) el id de la organización; si falta, la primera que el usuario pueda usar
+ *   TIMCI_API_URL    (opcional) el origen de la API; por defecto https://api.timci.global (sin /v1 al final)
  */
 
 use Grada\TimciApi\Api\AuthenticationApi;
@@ -26,14 +26,14 @@ function requiredEnv(string $name): string
 {
     $value = getenv($name);
     if ($value === false || $value === '') {
-        fwrite(STDERR, "Set the environment variable $name (see examples/_bootstrap.php).\n");
+        fwrite(STDERR, "Defina la variable de entorno $name (vea examples/_bootstrap.php).\n");
         exit(2);
     }
 
     return $value;
 }
 
-/** A new random identifier (UUID v4), used as the Idempotency-Key of one write operation. */
+/** Un identificador aleatorio nuevo (UUID v4), que se usa como Idempotency-Key de una operación de escritura. */
 function newIdempotencyKey(): string
 {
     $bytes = random_bytes(16);
@@ -61,7 +61,7 @@ $tenantId = getenv('TIMCI_TENANT_ID');
 if ($tenantId === false || $tenantId === '') {
     $tenants = (new AuthorizationApi(null, $config))->listMyTenants()->getTenants();
     if ($tenants === [] || $tenants === null) {
-        fwrite(STDERR, "This user has no organization assigned.\n");
+        fwrite(STDERR, "Este usuario no tiene ninguna organización asignada.\n");
         exit(2);
     }
     $tenantId = $tenants[0]->getId();
