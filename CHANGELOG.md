@@ -2,7 +2,7 @@
 
 La versión del contrato `MAJOR.MINOR` es la del SDK; vea el README, sección *Versiones*.
 
-## Sin publicar (contrato 1.2.0)
+## 1.2.0 - 2026-12-18
 
 - **Documentación en español.** El README, la guía y los comentarios de los ejemplos pasan al español (con un párrafo en inglés al principio del README). Los nombres de clases, métodos, parámetros y códigos de error siguen en inglés. Los archivos de `guide/` y `examples/` cambian de nombre (por ejemplo `guide/02-autenticacion.md`, `examples/03-venta.php`).
 - **Documentación: cómo obtener su usuario.** El README y `guide/02-autenticacion.md` explican que Timci crea el usuario de sistema (con el rol `integrator`), qué hay que decirle y qué cubre el rol.
