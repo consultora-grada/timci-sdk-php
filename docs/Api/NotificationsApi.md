@@ -19,7 +19,7 @@ All URIs are relative to https://api.timci.global, except if the operation defin
 ## `acknowledgeEmailBounce()`
 
 ```php
-acknowledgeEmailBounce($idempotency_key, $tenant_id, $bounce_id): mixed
+acknowledgeEmailBounce($idempotency_key, $tenant_id, $bounce_id)
 ```
 
 Acknowledge an email bounce
@@ -46,8 +46,7 @@ $tenant_id = 'tenant_id_example'; // string
 $bounce_id = 'bounce_id_example'; // string
 
 try {
-    $result = $apiInstance->acknowledgeEmailBounce($idempotency_key, $tenant_id, $bounce_id);
-    print_r($result);
+    $apiInstance->acknowledgeEmailBounce($idempotency_key, $tenant_id, $bounce_id);
 } catch (Exception $e) {
     echo 'Exception when calling NotificationsApi->acknowledgeEmailBounce: ', $e->getMessage(), PHP_EOL;
 }
@@ -63,7 +62,7 @@ try {
 
 ### Return type
 
-**mixed**
+void (empty response body)
 
 ### Authorization
 
@@ -389,7 +388,7 @@ try {
 ## `retryOutboundEmail()`
 
 ```php
-retryOutboundEmail($idempotency_key, $tenant_id, $message_id): mixed
+retryOutboundEmail($idempotency_key, $tenant_id, $message_id)
 ```
 
 Retry a failed/cancelled outbound email
@@ -416,8 +415,7 @@ $tenant_id = 'tenant_id_example'; // string
 $message_id = 'message_id_example'; // string
 
 try {
-    $result = $apiInstance->retryOutboundEmail($idempotency_key, $tenant_id, $message_id);
-    print_r($result);
+    $apiInstance->retryOutboundEmail($idempotency_key, $tenant_id, $message_id);
 } catch (Exception $e) {
     echo 'Exception when calling NotificationsApi->retryOutboundEmail: ', $e->getMessage(), PHP_EOL;
 }
@@ -433,7 +431,7 @@ try {
 
 ### Return type
 
-**mixed**
+void (empty response body)
 
 ### Authorization
 

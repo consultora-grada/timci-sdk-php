@@ -81,7 +81,7 @@ try {
 ## `deleteSubscription()`
 
 ```php
-deleteSubscription($tenant_id, $id, $idempotency_key): mixed
+deleteSubscription($tenant_id, $id, $idempotency_key)
 ```
 
 Delete a subscription
@@ -110,8 +110,7 @@ $id = 'id_example'; // string
 $idempotency_key = 'idempotency_key_example'; // string | Required on this write route. A client-generated key (1 to 255 printable ASCII characters, UUID recommended), reused only to retry the same request. Valid 24 hours, per tenant and user. Errors: 400 IDEMPOTENCY_KEY_REQUIRED / IDEMPOTENCY_KEY_INVALID, 422 IDEMPOTENCY_KEY_MISMATCH, 409 IDEMPOTENCY_IN_PROGRESS (retry later with the same key), 409 IDEMPOTENCY_RESPONSE_UNAVAILABLE (do not retry). A replayed response carries `Idempotent-Replayed: true`.
 
 try {
-    $result = $apiInstance->deleteSubscription($tenant_id, $id, $idempotency_key);
-    print_r($result);
+    $apiInstance->deleteSubscription($tenant_id, $id, $idempotency_key);
 } catch (Exception $e) {
     echo 'Exception when calling SubscriptionsApi->deleteSubscription: ', $e->getMessage(), PHP_EOL;
 }
@@ -127,7 +126,7 @@ try {
 
 ### Return type
 
-**mixed**
+void (empty response body)
 
 ### Authorization
 
@@ -273,7 +272,7 @@ try {
 ## `registerSubscription()`
 
 ```php
-registerSubscription($tenant_id, $id, $idempotency_key): mixed
+registerSubscription($tenant_id, $id, $idempotency_key)
 ```
 
 Register a subscription
@@ -302,8 +301,7 @@ $id = 'id_example'; // string
 $idempotency_key = 'idempotency_key_example'; // string | Required on this write route. A client-generated key (1 to 255 printable ASCII characters, UUID recommended), reused only to retry the same request. Valid 24 hours, per tenant and user. Errors: 400 IDEMPOTENCY_KEY_REQUIRED / IDEMPOTENCY_KEY_INVALID, 422 IDEMPOTENCY_KEY_MISMATCH, 409 IDEMPOTENCY_IN_PROGRESS (retry later with the same key), 409 IDEMPOTENCY_RESPONSE_UNAVAILABLE (do not retry). A replayed response carries `Idempotent-Replayed: true`.
 
 try {
-    $result = $apiInstance->registerSubscription($tenant_id, $id, $idempotency_key);
-    print_r($result);
+    $apiInstance->registerSubscription($tenant_id, $id, $idempotency_key);
 } catch (Exception $e) {
     echo 'Exception when calling SubscriptionsApi->registerSubscription: ', $e->getMessage(), PHP_EOL;
 }
@@ -319,7 +317,7 @@ try {
 
 ### Return type
 
-**mixed**
+void (empty response body)
 
 ### Authorization
 

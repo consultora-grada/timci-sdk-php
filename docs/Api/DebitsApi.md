@@ -84,7 +84,7 @@ try {
 ## `deleteDebit()`
 
 ```php
-deleteDebit($idempotency_key, $tenant_id, $id): mixed
+deleteDebit($idempotency_key, $tenant_id, $id)
 ```
 
 Delete a debit (draft)
@@ -113,8 +113,7 @@ $tenant_id = 'tenant_id_example'; // string
 $id = 'id_example'; // string
 
 try {
-    $result = $apiInstance->deleteDebit($idempotency_key, $tenant_id, $id);
-    print_r($result);
+    $apiInstance->deleteDebit($idempotency_key, $tenant_id, $id);
 } catch (Exception $e) {
     echo 'Exception when calling DebitsApi->deleteDebit: ', $e->getMessage(), PHP_EOL;
 }
@@ -130,7 +129,7 @@ try {
 
 ### Return type
 
-**mixed**
+void (empty response body)
 
 ### Authorization
 
@@ -276,7 +275,7 @@ try {
 ## `registerDebit()`
 
 ```php
-registerDebit($idempotency_key, $tenant_id, $id, $fx_rate_input): mixed
+registerDebit($idempotency_key, $tenant_id, $id, $fx_rate_input)
 ```
 
 Register a debit
@@ -306,8 +305,7 @@ $id = 'id_example'; // string
 $fx_rate_input = new \Grada\TimciApi\Model\FxRateInput(); // \Grada\TimciApi\Model\FxRateInput
 
 try {
-    $result = $apiInstance->registerDebit($idempotency_key, $tenant_id, $id, $fx_rate_input);
-    print_r($result);
+    $apiInstance->registerDebit($idempotency_key, $tenant_id, $id, $fx_rate_input);
 } catch (Exception $e) {
     echo 'Exception when calling DebitsApi->registerDebit: ', $e->getMessage(), PHP_EOL;
 }
@@ -324,7 +322,7 @@ try {
 
 ### Return type
 
-**mixed**
+void (empty response body)
 
 ### Authorization
 
@@ -342,7 +340,7 @@ try {
 ## `replaceDebitAllocations()`
 
 ```php
-replaceDebitAllocations($idempotency_key, $tenant_id, $id, $allocations_request): mixed
+replaceDebitAllocations($idempotency_key, $tenant_id, $id, $allocations_request)
 ```
 
 Replace the allocations of a debit
@@ -372,8 +370,7 @@ $id = 'id_example'; // string
 $allocations_request = new \Grada\TimciApi\Model\AllocationsRequest(); // \Grada\TimciApi\Model\AllocationsRequest
 
 try {
-    $result = $apiInstance->replaceDebitAllocations($idempotency_key, $tenant_id, $id, $allocations_request);
-    print_r($result);
+    $apiInstance->replaceDebitAllocations($idempotency_key, $tenant_id, $id, $allocations_request);
 } catch (Exception $e) {
     echo 'Exception when calling DebitsApi->replaceDebitAllocations: ', $e->getMessage(), PHP_EOL;
 }
@@ -390,7 +387,7 @@ try {
 
 ### Return type
 
-**mixed**
+void (empty response body)
 
 ### Authorization
 
@@ -472,7 +469,7 @@ try {
 ## `updateDebit()`
 
 ```php
-updateDebit($idempotency_key, $tenant_id, $id, $update_debit_request): mixed
+updateDebit($idempotency_key, $tenant_id, $id, $update_debit_request)
 ```
 
 Update a debit
@@ -502,8 +499,7 @@ $id = 'id_example'; // string
 $update_debit_request = new \Grada\TimciApi\Model\UpdateDebitRequest(); // \Grada\TimciApi\Model\UpdateDebitRequest
 
 try {
-    $result = $apiInstance->updateDebit($idempotency_key, $tenant_id, $id, $update_debit_request);
-    print_r($result);
+    $apiInstance->updateDebit($idempotency_key, $tenant_id, $id, $update_debit_request);
 } catch (Exception $e) {
     echo 'Exception when calling DebitsApi->updateDebit: ', $e->getMessage(), PHP_EOL;
 }
@@ -520,7 +516,7 @@ try {
 
 ### Return type
 
-**mixed**
+void (empty response body)
 
 ### Authorization
 

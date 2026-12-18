@@ -279,7 +279,7 @@ void (empty response body)
 ## `downloadCustomerImportTemplate()`
 
 ```php
-downloadCustomerImportTemplate($tenant_id)
+downloadCustomerImportTemplate($tenant_id): \SplFileObject
 ```
 
 Download the customer import template
@@ -306,7 +306,8 @@ $apiInstance = new Grada\TimciApi\Api\CustomersApi(
 $tenant_id = 'tenant_id_example'; // string
 
 try {
-    $apiInstance->downloadCustomerImportTemplate($tenant_id);
+    $result = $apiInstance->downloadCustomerImportTemplate($tenant_id);
+    print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CustomersApi->downloadCustomerImportTemplate: ', $e->getMessage(), PHP_EOL;
 }
@@ -320,7 +321,7 @@ try {
 
 ### Return type
 
-void (empty response body)
+**\SplFileObject**
 
 ### Authorization
 
@@ -329,7 +330,7 @@ void (empty response body)
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`
+- **Accept**: `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`, `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)

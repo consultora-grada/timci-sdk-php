@@ -85,7 +85,7 @@ try {
 ## `deleteCredit()`
 
 ```php
-deleteCredit($idempotency_key, $tenant_id, $id): mixed
+deleteCredit($idempotency_key, $tenant_id, $id)
 ```
 
 Delete a credit (draft)
@@ -114,8 +114,7 @@ $tenant_id = 'tenant_id_example'; // string
 $id = 'id_example'; // string
 
 try {
-    $result = $apiInstance->deleteCredit($idempotency_key, $tenant_id, $id);
-    print_r($result);
+    $apiInstance->deleteCredit($idempotency_key, $tenant_id, $id);
 } catch (Exception $e) {
     echo 'Exception when calling CreditsApi->deleteCredit: ', $e->getMessage(), PHP_EOL;
 }
@@ -131,7 +130,7 @@ try {
 
 ### Return type
 
-**mixed**
+void (empty response body)
 
 ### Authorization
 
@@ -277,7 +276,7 @@ try {
 ## `registerCredit()`
 
 ```php
-registerCredit($idempotency_key, $tenant_id, $id, $fx_rate_input): mixed
+registerCredit($idempotency_key, $tenant_id, $id, $fx_rate_input)
 ```
 
 Register a credit
@@ -307,8 +306,7 @@ $id = 'id_example'; // string
 $fx_rate_input = new \Grada\TimciApi\Model\FxRateInput(); // \Grada\TimciApi\Model\FxRateInput
 
 try {
-    $result = $apiInstance->registerCredit($idempotency_key, $tenant_id, $id, $fx_rate_input);
-    print_r($result);
+    $apiInstance->registerCredit($idempotency_key, $tenant_id, $id, $fx_rate_input);
 } catch (Exception $e) {
     echo 'Exception when calling CreditsApi->registerCredit: ', $e->getMessage(), PHP_EOL;
 }
@@ -325,7 +323,7 @@ try {
 
 ### Return type
 
-**mixed**
+void (empty response body)
 
 ### Authorization
 
@@ -343,7 +341,7 @@ try {
 ## `replaceCreditAllocations()`
 
 ```php
-replaceCreditAllocations($idempotency_key, $tenant_id, $id, $allocations_request): mixed
+replaceCreditAllocations($idempotency_key, $tenant_id, $id, $allocations_request)
 ```
 
 Replace the allocations of a credit
@@ -373,8 +371,7 @@ $id = 'id_example'; // string
 $allocations_request = new \Grada\TimciApi\Model\AllocationsRequest(); // \Grada\TimciApi\Model\AllocationsRequest
 
 try {
-    $result = $apiInstance->replaceCreditAllocations($idempotency_key, $tenant_id, $id, $allocations_request);
-    print_r($result);
+    $apiInstance->replaceCreditAllocations($idempotency_key, $tenant_id, $id, $allocations_request);
 } catch (Exception $e) {
     echo 'Exception when calling CreditsApi->replaceCreditAllocations: ', $e->getMessage(), PHP_EOL;
 }
@@ -391,7 +388,7 @@ try {
 
 ### Return type
 
-**mixed**
+void (empty response body)
 
 ### Authorization
 
@@ -473,7 +470,7 @@ try {
 ## `setCreditHoldFromAutoAllocation()`
 
 ```php
-setCreditHoldFromAutoAllocation($idempotency_key, $tenant_id, $id, $hold_from_auto_allocation_request): mixed
+setCreditHoldFromAutoAllocation($idempotency_key, $tenant_id, $id, $hold_from_auto_allocation_request)
 ```
 
 Keep a credit out of the automatic allocation
@@ -503,8 +500,7 @@ $id = 'id_example'; // string
 $hold_from_auto_allocation_request = new \Grada\TimciApi\Model\HoldFromAutoAllocationRequest(); // \Grada\TimciApi\Model\HoldFromAutoAllocationRequest
 
 try {
-    $result = $apiInstance->setCreditHoldFromAutoAllocation($idempotency_key, $tenant_id, $id, $hold_from_auto_allocation_request);
-    print_r($result);
+    $apiInstance->setCreditHoldFromAutoAllocation($idempotency_key, $tenant_id, $id, $hold_from_auto_allocation_request);
 } catch (Exception $e) {
     echo 'Exception when calling CreditsApi->setCreditHoldFromAutoAllocation: ', $e->getMessage(), PHP_EOL;
 }
@@ -521,7 +517,7 @@ try {
 
 ### Return type
 
-**mixed**
+void (empty response body)
 
 ### Authorization
 
@@ -539,7 +535,7 @@ try {
 ## `updateCredit()`
 
 ```php
-updateCredit($idempotency_key, $tenant_id, $id, $update_debit_request): mixed
+updateCredit($idempotency_key, $tenant_id, $id, $update_debit_request)
 ```
 
 Update a credit
@@ -569,8 +565,7 @@ $id = 'id_example'; // string
 $update_debit_request = new \Grada\TimciApi\Model\UpdateDebitRequest(); // \Grada\TimciApi\Model\UpdateDebitRequest
 
 try {
-    $result = $apiInstance->updateCredit($idempotency_key, $tenant_id, $id, $update_debit_request);
-    print_r($result);
+    $apiInstance->updateCredit($idempotency_key, $tenant_id, $id, $update_debit_request);
 } catch (Exception $e) {
     echo 'Exception when calling CreditsApi->updateCredit: ', $e->getMessage(), PHP_EOL;
 }
@@ -587,7 +582,7 @@ try {
 
 ### Return type
 
-**mixed**
+void (empty response body)
 
 ### Authorization
 

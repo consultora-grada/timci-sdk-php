@@ -18,7 +18,7 @@ All URIs are relative to https://api.timci.global, except if the operation defin
 ## `activateMonetaryPolicy()`
 
 ```php
-activateMonetaryPolicy($tenant_id, $entity_id, $id, $idempotency_key): mixed
+activateMonetaryPolicy($tenant_id, $entity_id, $id, $idempotency_key)
 ```
 
 Activate a monetary policy
@@ -48,8 +48,7 @@ $id = 'id_example'; // string
 $idempotency_key = 'idempotency_key_example'; // string | Required on this write route. A client-generated key (1 to 255 printable ASCII characters, UUID recommended), reused only to retry the same request. Valid 24 hours, per tenant and user. Errors: 400 IDEMPOTENCY_KEY_REQUIRED / IDEMPOTENCY_KEY_INVALID, 422 IDEMPOTENCY_KEY_MISMATCH, 409 IDEMPOTENCY_IN_PROGRESS (retry later with the same key), 409 IDEMPOTENCY_RESPONSE_UNAVAILABLE (do not retry). A replayed response carries `Idempotent-Replayed: true`.
 
 try {
-    $result = $apiInstance->activateMonetaryPolicy($tenant_id, $entity_id, $id, $idempotency_key);
-    print_r($result);
+    $apiInstance->activateMonetaryPolicy($tenant_id, $entity_id, $id, $idempotency_key);
 } catch (Exception $e) {
     echo 'Exception when calling MonetaryPoliciesApi->activateMonetaryPolicy: ', $e->getMessage(), PHP_EOL;
 }
@@ -66,7 +65,7 @@ try {
 
 ### Return type
 
-**mixed**
+void (empty response body)
 
 ### Authorization
 
@@ -150,7 +149,7 @@ try {
 ## `deactivateMonetaryPolicy()`
 
 ```php
-deactivateMonetaryPolicy($tenant_id, $entity_id, $id, $idempotency_key): mixed
+deactivateMonetaryPolicy($tenant_id, $entity_id, $id, $idempotency_key)
 ```
 
 Deactivate a monetary policy
@@ -180,8 +179,7 @@ $id = 'id_example'; // string
 $idempotency_key = 'idempotency_key_example'; // string | Required on this write route. A client-generated key (1 to 255 printable ASCII characters, UUID recommended), reused only to retry the same request. Valid 24 hours, per tenant and user. Errors: 400 IDEMPOTENCY_KEY_REQUIRED / IDEMPOTENCY_KEY_INVALID, 422 IDEMPOTENCY_KEY_MISMATCH, 409 IDEMPOTENCY_IN_PROGRESS (retry later with the same key), 409 IDEMPOTENCY_RESPONSE_UNAVAILABLE (do not retry). A replayed response carries `Idempotent-Replayed: true`.
 
 try {
-    $result = $apiInstance->deactivateMonetaryPolicy($tenant_id, $entity_id, $id, $idempotency_key);
-    print_r($result);
+    $apiInstance->deactivateMonetaryPolicy($tenant_id, $entity_id, $id, $idempotency_key);
 } catch (Exception $e) {
     echo 'Exception when calling MonetaryPoliciesApi->deactivateMonetaryPolicy: ', $e->getMessage(), PHP_EOL;
 }
@@ -198,7 +196,7 @@ try {
 
 ### Return type
 
-**mixed**
+void (empty response body)
 
 ### Authorization
 
@@ -412,7 +410,7 @@ try {
 ## `updateMonetaryPolicy()`
 
 ```php
-updateMonetaryPolicy($tenant_id, $entity_id, $id, $idempotency_key, $update_monetary_policy_request): mixed
+updateMonetaryPolicy($tenant_id, $entity_id, $id, $idempotency_key, $update_monetary_policy_request)
 ```
 
 Update a monetary policy
@@ -443,8 +441,7 @@ $idempotency_key = 'idempotency_key_example'; // string | Required on this write
 $update_monetary_policy_request = new \Grada\TimciApi\Model\UpdateMonetaryPolicyRequest(); // \Grada\TimciApi\Model\UpdateMonetaryPolicyRequest
 
 try {
-    $result = $apiInstance->updateMonetaryPolicy($tenant_id, $entity_id, $id, $idempotency_key, $update_monetary_policy_request);
-    print_r($result);
+    $apiInstance->updateMonetaryPolicy($tenant_id, $entity_id, $id, $idempotency_key, $update_monetary_policy_request);
 } catch (Exception $e) {
     echo 'Exception when calling MonetaryPoliciesApi->updateMonetaryPolicy: ', $e->getMessage(), PHP_EOL;
 }
@@ -462,7 +459,7 @@ try {
 
 ### Return type
 
-**mixed**
+void (empty response body)
 
 ### Authorization
 

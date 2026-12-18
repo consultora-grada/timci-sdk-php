@@ -1,91 +1,99 @@
 # grada/timci-api-client
 
-PHP client for the **Timci REST API** (accounts receivable: customers, catalog, sales, debits, credits, collections, allocations, subscriptions, current accounts, documents). It is **generated** from the public OpenAPI contract with OpenAPI Generator; do not edit `src/` or `docs/` by hand.
+PHP client for the **Timci REST API**: accounts receivable for your business. With it your system can manage customers and the commercial catalog, issue sales, debits and credits, register collections and apply them to what each customer owes, read current accounts, and download the documents Timci issues.
 
-- Package: `grada/timci-api-client` — namespace `Grada\TimciApi`
-- PHP **8.2 or later**, Guzzle 7
-- API origin: `https://api.timci.global` (the default host; business paths already include `/v1`, do not add it)
+> **New here? Start with the [guide](guide/README.md).** It tells you what to read, in what order, and has runnable examples. This page is only the 5-minute version.
+
+- Package `grada/timci-api-client`, namespace `Grada\TimciApi`
+- PHP **8.2 or later** with `curl`, `json` and `mbstring`; Guzzle 7 (installed by Composer)
+- API address: `https://api.timci.global` (already the default; do **not** add `/v1`, every path includes it)
+
+## What you need from Timci
+
+| You need | What it is |
+|---|---|
+| **A system user** | An email and a password created for your integration. It can only do what its roles allow; anything else answers `403`. |
+| **Your organization** | Timci calls it a *tenant*. You do not have to be given its id: the first call in the example below asks for it. |
 
 ## Install
 
 ```bash
-composer require grada/timci-api-client:^1.0
+composer require grada/timci-api-client:^1.2
 ```
 
-## Versions
-
-| What | How it is numbered |
-|---|---|
-| API | Only the major, in the URL (`/v1`). A breaking change goes in `/v2`, never in `/v1`. |
-| Contract | `info.version` of the OpenAPI document (`MAJOR.MINOR.PATCH`). |
-| This SDK | `MAJOR.MINOR` is the contract's; the patch is the SDK's own (generator fix, docs, dependency). SDK `1.4.x` matches contract `1.4`. |
-
-`^1.4` is safe inside `/v1`. The contract used for each release is kept in `openapi/timci-openapi-public.json`; the changes of every release are in [CHANGELOG.md](CHANGELOG.md).
-
-## Quick start
-
-You get a **system user** (email and password) from Timci. It can only do what its roles allow: anything else answers `403`.
+## Your first call
 
 ```php
+<?php
+
 use Grada\TimciApi\Api\AuthenticationApi;
+use Grada\TimciApi\Api\AuthorizationApi;
 use Grada\TimciApi\Api\CustomersApi;
 use Grada\TimciApi\Configuration;
 use Grada\TimciApi\Model\LoginRequest;
 
-$auth = new AuthenticationApi();
-$tokens = $auth->login(new LoginRequest(['email' => 'erp@example.com', 'password' => '...']));
+require 'vendor/autoload.php';
 
-$config = (new Configuration())->setAccessToken($tokens->getAccessToken());
-$customers = new CustomersApi(null, $config);
+// The configuration holds the API address and, after logging in, your access token.
+$config = new Configuration();
 
-$list = $customers->listCustomers($tenantId, sort: '["name","ASC"]', range: '[0,24]');
+// 1. Log in. "email" and "password" are those of your system user.
+$tokens = (new AuthenticationApi(client: null, config: $config))->login(
+    login_request: new LoginRequest(['email' => 'erp@example.com', 'password' => 'your-password']),
+);
+
+// 2. Keep the access token in the configuration: every later call sends it as "Authorization: Bearer ...".
+$config->setAccessToken($tokens->getAccessToken());
+
+// 3. Ask which organization (tenant) you work in. Almost every call needs its id.
+$tenants = (new AuthorizationApi(client: null, config: $config))->listMyTenants()->getTenants();
+$tenantId = $tenants[0]->getId();
+
+// 4. List the first 10 customers.
+//    sort:  JSON text with the field and the direction, ["name","ASC"] or ["name","DESC"]
+//    range: JSON text [first,last], zero based and both included: [0,9] means rows 0 to 9
+$customers = (new CustomersApi(client: null, config: $config))->listCustomers(
+    tenant_id: $tenantId,
+    sort: '["name","ASC"]',
+    range: '[0,9]',
+);
+
+foreach ($customers as $customer) {
+    echo $customer->getName() . "\n";
+}
 ```
 
-### Refreshing the token
+Two habits that avoid most mistakes, both explained in the guide:
 
-`POST /v1/auth/refresh` with the `refreshToken` returns a **new pair**. Each refresh token works **once**: store the new `refreshToken` from every response and discard the old one. Never send two refreshes with the same token (one retry is allowed within 30 seconds if the response was lost): the API treats a second use as theft and revokes **all** sessions of that user. **Serialize refreshes in one place of your code.**
+- **Always pass arguments by name** (`tenant_id: $tenantId`). The order of the parameters is not the same in every operation.
+- **Amounts are texts**: `'1250.50'`, never `1250.5`.
 
-### Writes need an `Idempotency-Key`
+## Where to go next
 
-Every `POST`, `PUT`, `PATCH` and `DELETE` (except login, refresh, logout and the previews that do not write) takes the key as an argument (`$idempotency_key`). Use **a new key per operation and the same key to retry it**: a retry returns the stored answer instead of running twice.
+| I want to... | Read |
+|---|---|
+| Know what to read and in what order | [guide/README.md](guide/README.md) |
+| Understand logging in, the tokens and refreshing them | [guide/02-authentication.md](guide/02-authentication.md) |
+| Write correct requests (names, amounts, dates, lists) | [guide/03-conventions.md](guide/03-conventions.md) |
+| Create things without creating them twice | [guide/04-idempotency.md](guide/04-idempotency.md) |
+| Handle errors and retry | [guide/05-errors.md](guide/05-errors.md) |
+| Do a concrete task (customer, sale, collection...) | [guide/06-recipes.md](guide/06-recipes.md) and the scripts in [`examples/`](examples) |
+| Find the method for an operation | [guide/07-reference.md](guide/07-reference.md) |
 
-```php
-$id = $customers->createCustomer($tenantId, 'order-2026-000123', $body)->getId();
-```
+## Versions
 
-Creating answers the id, not the document: read it with the matching `get…` call.
-
-### Errors
-
-Errors throw `Grada\TimciApi\ApiException`. Decide by the HTTP status (`$e->getCode()`) and the `code` in the JSON body (`$e->getResponseBody()`):
-
-```json
-{ "errors": [ { "code": "VALIDATION", "message": "name is required", "source": "name" } ] }
-```
-
-The order of answers is 401 (no valid token), 403 (no permission), then 400 (invalid request).
-
-### Things to know
-
-- **Money and quantities are strings** (`"1250.50"`, never a number), with at most 2 decimals (a unit price, up to 6).
-- **Every id is a UUID.**
-- **Lists** take `sort`, `range` and `filter` as JSON-encoded strings and answer an array; the total is in the `Content-Range` header (read it with the `…WithHttpInfo` variant of the call).
-- **Be tolerant on read.** A new optional field, or a new value in an enumeration, is a *minor* change of the contract: ignore what you do not know.
-- Fields that are not in a request schema are dropped silently by the API, not rejected.
-- Files (PDF, logo) are binary: read the body as bytes.
-
-Every operation and model is documented in [`docs/`](docs/Api).
+The API version is in the URL (`/v1`); a breaking change would go in `/v2`. This package's `MAJOR.MINOR` is that of the API contract it was generated from; the patch is its own. `^1.2` is safe inside `/v1`. What changed in each release: [CHANGELOG.md](CHANGELOG.md).
 
 ## Developing this package
 
-`src/` and `docs/` come from the contract. To update them:
+`src/` and `docs/` are generated from the public contract: do not edit them by hand. `guide/` and `examples/` are written by hand and are run by the tests.
 
 ```bash
 scripts/regenerate.sh ../timciai-backend/timci-openapi-public.json   # needs Java and Node
 composer install && vendor/bin/phpunit
 ```
 
-Review the diff, add a line to `CHANGELOG.md` and tag the release. The CI regenerates from `openapi/` and fails if `src/` or `docs/` do not match, and runs the tests on the oldest and the newest supported PHP.
+Review the diff, add a line to `CHANGELOG.md` and tag the release. The CI regenerates from `openapi/` and fails if `src/` or `docs/` do not match, runs the tests on the oldest and newest supported PHP, and runs every example against a stand-in of the API.
 
 ## License
 
