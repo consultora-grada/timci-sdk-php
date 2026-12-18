@@ -2,6 +2,10 @@
 
 La versión del contrato `MAJOR.MINOR` es la del SDK; vea el README, sección *Versiones*.
 
+## 1.2.3 - 2026-12-18
+
+- **Documentación:** la guía de convenciones ya no dice que el orden entre filas iguales no está garantizado. La API desempata ahora por `id`, en la misma dirección que el orden pedido, así que las páginas de un listado no repiten ni saltan filas. Antes, con un campo de orden con valores repetidos (por ejemplo `name`), una fila podía salir en dos páginas y otra en ninguna.
+
 ## 1.2.2 - 2026-12-18
 
 - **Documentación:** la guía de convenciones aclara que `sort` admite un solo criterio, que no hay orden compuesto y que el orden entre filas iguales no está garantizado.

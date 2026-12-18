@@ -93,7 +93,7 @@ Toda operación de listado (`listCustomers`, `listSales`...) recibe tres argumen
 | `range` | `[primera,última]`, desde cero, **ambas incluidas** | `'[0,24]'` = 25 filas |
 | `filter` | Objeto JSON, una condición por campo | vea abajo |
 
-`sort` admite **un solo criterio**: no existe el orden compuesto. Si manda varios pares, la API no da error y tampoco ordena por todos. Si necesita un orden por dos campos, ordene por el principal y desempate de su lado. Además, el orden entre filas con el mismo valor no está garantizado: para recorrer un listado por páginas sin repetir ni saltar filas, ordene por un campo que no se repita, como `createdAt`.
+`sort` admite **un solo criterio**: no existe el orden compuesto. Si manda varios pares, la API no da error y tampoco ordena por todos. Si necesita un orden por dos campos, ordene por el principal y desempate de su lado. Las filas que tienen el mismo valor en el campo de orden salen ordenadas por su identificador (`id`), en la misma dirección que el orden pedido. Por eso las páginas de un listado suman exactamente sus filas, sin repetir ni saltar ninguna, aunque el campo tenga valores repetidos.
 
 Arme los tres con `json_encode` y nunca pelee con las comillas:
 
