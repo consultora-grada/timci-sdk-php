@@ -16,7 +16,7 @@ Recibirá un correo y una contraseña. Timci crea **un usuario por integración*
 | Consultar impuestos, países, monedas, tipos de documento, su organización y sus políticas monetarias. | Crear o cambiar políticas monetarias; activar o desactivar su organización. |
 | | Ver rebotes de correo ni alertas; administrar usuarios, roles, permisos ni organizaciones. |
 
-Guarde la contraseña en un gestor de secretos o en una variable de entorno, nunca en el repositorio. La API no tiene una operación para cambiar la contraseña: para rotarla, o si cree que se filtró, avise a Timci. Ellos desactivan el usuario o le fijan una contraseña nueva. Si una llamada que necesita responde `403`, pídale a Timci que agregue el permiso a su rol (`listMyActionCodes`, más abajo, muestra lo que tiene su usuario); no existe un rodeo.
+Guarde la contraseña en un gestor de secretos o en una variable de entorno, nunca en el repositorio. Si una llamada que necesita responde `403`, pídale a Timci que agregue el permiso a su rol (`listMyActionCodes`, más abajo, muestra lo que tiene su usuario); no existe un rodeo.
 
 ## El modelo
 
