@@ -1,42 +1,44 @@
 # grada/timci-api-client
 
-PHP client for the **Timci REST API**: accounts receivable for your business. With it your system can manage customers and the commercial catalog, issue sales, debits and credits, register collections and apply them to what each customer owes, read current accounts, and download the documents Timci issues.
+> **In English:** PHP client for the **Timci REST API** (accounts receivable). Install it with `composer require grada/timci-api-client:^1.2`. The documentation in this repository is written in **Spanish**, because Timci's customers are Spanish-speaking; class, method and parameter names, error codes and all code are in English, and the generated API reference in [`docs/`](docs) follows the API contract. The code in [`examples/`](examples) is runnable and its comments are in Spanish.
 
-> **New here? Start with the [guide](guide/README.md).** It tells you what to read, in what order, and has runnable examples. This page is only the 5-minute version.
+Cliente PHP de la **API REST de Timci**: cuentas a cobrar para su negocio. Con él, su sistema puede administrar clientes y el catálogo comercial, emitir ventas, débitos y créditos, registrar cobros e imputarlos a lo que cada cliente debe, leer cuentas corrientes y descargar los documentos que emite Timci.
 
-- Package `grada/timci-api-client`, namespace `Grada\TimciApi`
-- PHP **8.2 or later** with `curl`, `json` and `mbstring`; Guzzle 7 (installed by Composer)
-- API address: `https://api.timci.global` (already the default; do **not** add `/v1`, every path includes it)
+> **¿Es nuevo aquí? Empiece por la [guía](guide/README.md).** Le dice qué leer y en qué orden, y trae ejemplos que se pueden ejecutar. Esta página es solo la versión de 5 minutos.
 
-## What you need from Timci
+- Paquete `grada/timci-api-client`, espacio de nombres `Grada\TimciApi`
+- PHP **8.2 o superior** con `curl`, `json` y `mbstring`; Guzzle 7 (lo instala Composer)
+- Dirección de la API: `https://api.timci.global` (ya es la predeterminada; **no** agregue `/v1`, cada ruta ya lo incluye)
 
-| You need | What it is |
+## Qué necesita de Timci
+
+| Necesita | Qué es |
 |---|---|
-| **A system user** | An email and a password created for your integration. See [How to get your user](#how-to-get-your-user). |
-| **Your organization** | Timci calls it a *tenant*. You do not have to be given its id: the first call in the example below asks for it. |
+| **Un usuario de sistema** | Un correo y una contraseña creados para su integración. Vea [Obtener su usuario](#obtener-su-usuario). |
+| **Su organización** | Timci la llama *tenant*. No hace falta que le den su id: la primera llamada del ejemplo de abajo lo pregunta. |
 
-### How to get your user
+### Obtener su usuario
 
-You cannot sign up for one yourself: the public API has no way to create users. **Timci creates it for you**, so ask your Timci contact. Tell them:
+Usted no puede crearlo: la API pública no tiene forma de crear usuarios. **Lo crea Timci**, así que pídaselo a su contacto en Timci. Indíquele:
 
-1. **Which organization** (company) the integration works for.
-2. **What your system will do**: for example "create customers, issue sales and register collections", or "only read current accounts". Timci decides what to give you; a short list is easier to approve.
-3. **Who receives the credentials** on your side.
+1. **Para qué organización** (empresa) trabaja la integración.
+2. **Qué hará su sistema**: por ejemplo «crear clientes, emitir ventas y registrar cobros», o «solo leer cuentas corrientes». Timci decide qué darle; una lista corta se aprueba más fácil.
+3. **Quién recibe las credenciales** de su lado.
 
-You get an email and a password for a **system user**, one per integration (so it can be cut off without touching the others). Timci gives it the `integrator` role, which is meant for external systems:
+Recibirá un correo y una contraseña de un **usuario de sistema**, uno por integración (así se puede dar de baja uno sin afectar a los demás). Timci le asigna el rol `integrator`, pensado para sistemas externos:
 
-- **It can**: customers and contacts, the commercial catalog, sales, debits, credits, collections, subscriptions, current accounts, documents, and reading taxes, countries, currencies, document types and the data of your organization.
-- **It cannot**: change the data of your own organization, its payment options or its monetary policies; read mail bounces or alerts; manage users, roles or organizations. Those calls answer `403`.
+- **Puede**: clientes y contactos, el catálogo comercial, ventas, débitos, créditos, cobros, suscripciones, cuentas corrientes, documentos, y consultar impuestos, países, monedas, tipos de documento y los datos de su organización.
+- **No puede**: cambiar los datos de su propia organización, sus opciones de cobro ni sus políticas monetarias; ver rebotes de correo ni alertas; administrar usuarios, roles ni organizaciones. Esas llamadas responden `403`.
 
-If you need something the role does not give, ask Timci; do not look for a workaround. The API has no operation to change a password: keep it in a secret manager or an environment variable (never in the repository), and ask Timci for a new one if you think it has leaked or when you want to rotate it.
+Si necesita algo que el rol no da, pídaselo a Timci; no busque un rodeo. La API no tiene una operación para cambiar la contraseña: guárdela en un gestor de secretos o en una variable de entorno (nunca en el repositorio) y pida una nueva a Timci si cree que se filtró o cuando quiera rotarla.
 
-## Install
+## Instalación
 
 ```bash
 composer require grada/timci-api-client:^1.2
 ```
 
-## Your first call
+## Su primera llamada
 
 ```php
 <?php
@@ -49,24 +51,24 @@ use Grada\TimciApi\Model\LoginRequest;
 
 require 'vendor/autoload.php';
 
-// The configuration holds the API address and, after logging in, your access token.
+// La configuración guarda la dirección de la API y, después de iniciar sesión, su token de acceso.
 $config = new Configuration();
 
-// 1. Log in. "email" and "password" are those of your system user.
+// 1. Inicie sesión. "email" y "password" son los de su usuario de sistema.
 $tokens = (new AuthenticationApi(client: null, config: $config))->login(
-    login_request: new LoginRequest(['email' => 'erp@example.com', 'password' => 'your-password']),
+    login_request: new LoginRequest(['email' => 'erp@ejemplo.com', 'password' => 'su-contraseña']),
 );
 
-// 2. Keep the access token in the configuration: every later call sends it as "Authorization: Bearer ...".
+// 2. Guarde el token de acceso en la configuración: cada llamada posterior lo envía como "Authorization: Bearer ...".
 $config->setAccessToken($tokens->getAccessToken());
 
-// 3. Ask which organization (tenant) you work in. Almost every call needs its id.
+// 3. Pregunte en qué organización (tenant) trabaja. Casi todas las llamadas necesitan su id.
 $tenants = (new AuthorizationApi(client: null, config: $config))->listMyTenants()->getTenants();
 $tenantId = $tenants[0]->getId();
 
-// 4. List the first 10 customers.
-//    sort:  JSON text with the field and the direction, ["name","ASC"] or ["name","DESC"]
-//    range: JSON text [first,last], zero based and both included: [0,9] means rows 0 to 9
+// 4. Liste los primeros 10 clientes.
+//    sort:  texto JSON con el campo y el sentido, ["name","ASC"] o ["name","DESC"]
+//    range: texto JSON [primera,última], desde cero y con ambas incluidas: [0,9] son las filas 0 a 9
 $customers = (new CustomersApi(client: null, config: $config))->listCustomers(
     tenant_id: $tenantId,
     sort: '["name","ASC"]',
@@ -78,38 +80,38 @@ foreach ($customers as $customer) {
 }
 ```
 
-Two habits that avoid most mistakes, both explained in the guide:
+Dos hábitos que evitan casi todos los errores, ambos explicados en la guía:
 
-- **Always pass arguments by name** (`tenant_id: $tenantId`). The order of the parameters is not the same in every operation.
-- **Amounts are texts**: `'1250.50'`, never `1250.5`.
+- **Pase siempre los argumentos por nombre** (`tenant_id: $tenantId`). El orden de los parámetros no es el mismo en todas las operaciones.
+- **Los importes son textos**: `'1250.50'`, nunca `1250.5`.
 
-## Where to go next
+## Adónde ir después
 
-| I want to... | Read |
+| Quiero... | Leer |
 |---|---|
-| Know what to read and in what order | [guide/README.md](guide/README.md) |
-| Understand logging in, the tokens and refreshing them | [guide/02-authentication.md](guide/02-authentication.md) |
-| Write correct requests (names, amounts, dates, lists) | [guide/03-conventions.md](guide/03-conventions.md) |
-| Create things without creating them twice | [guide/04-idempotency.md](guide/04-idempotency.md) |
-| Handle errors and retry | [guide/05-errors.md](guide/05-errors.md) |
-| Do a concrete task (customer, sale, collection...) | [guide/06-recipes.md](guide/06-recipes.md) and the scripts in [`examples/`](examples) |
-| Find the method for an operation | [guide/07-reference.md](guide/07-reference.md) |
+| Saber qué leer y en qué orden | [guide/README.md](guide/README.md) |
+| Entender el inicio de sesión, los tokens y cómo renovarlos | [guide/02-autenticacion.md](guide/02-autenticacion.md) |
+| Escribir pedidos correctos (nombres, importes, fechas, listados) | [guide/03-convenciones.md](guide/03-convenciones.md) |
+| Crear cosas sin crearlas dos veces | [guide/04-idempotencia.md](guide/04-idempotencia.md) |
+| Manejar errores y reintentar | [guide/05-errores.md](guide/05-errores.md) |
+| Hacer una tarea concreta (cliente, venta, cobro...) | [guide/06-recetas.md](guide/06-recetas.md) y los scripts de [`examples/`](examples) |
+| Encontrar el método de una operación | [guide/07-referencia.md](guide/07-referencia.md) |
 
-## Versions
+## Versiones
 
-The API version is in the URL (`/v1`); a breaking change would go in `/v2`. This package's `MAJOR.MINOR` is that of the API contract it was generated from; the patch is its own. `^1.2` is safe inside `/v1`. What changed in each release: [CHANGELOG.md](CHANGELOG.md).
+La versión de la API va en la URL (`/v1`); un cambio incompatible iría en `/v2`. El `MAJOR.MINOR` de este paquete es el del contrato de la API desde el que se generó; el parche es propio. `^1.2` es seguro dentro de `/v1`. Qué cambió en cada versión: [CHANGELOG.md](CHANGELOG.md).
 
-## Developing this package
+## Desarrollar este paquete
 
-`src/` and `docs/` are generated from the public contract: do not edit them by hand. `guide/` and `examples/` are written by hand and are run by the tests.
+`src/` y `docs/` se generan desde el contrato público: no los edite a mano. `guide/` y `examples/` se escriben a mano y las pruebas los ejecutan.
 
 ```bash
-scripts/regenerate.sh ../timciai-backend/timci-openapi-public.json   # needs Java and Node
+scripts/regenerate.sh ../timciai-backend/timci-openapi-public.json   # necesita Java y Node
 composer install && vendor/bin/phpunit
 ```
 
-Review the diff, add a line to `CHANGELOG.md` and tag the release. The CI regenerates from `openapi/` and fails if `src/` or `docs/` do not match, runs the tests on the oldest and newest supported PHP, and runs every example against a stand-in of the API.
+Revise el diff, agregue una línea a `CHANGELOG.md` y etiquete la versión. El CI regenera desde `openapi/` y falla si `src/` o `docs/` no coinciden, corre las pruebas en el PHP más viejo y el más nuevo soportados, y ejecuta cada ejemplo contra un reemplazo de la API.
 
-## License
+## Licencia
 
-[MIT](LICENSE). The license covers this client library only; using the Timci API is governed by the terms of service of your Timci account.
+[MIT](LICENSE). La licencia cubre solo esta biblioteca cliente; el uso de la API de Timci se rige por los términos de servicio de su cuenta de Timci.

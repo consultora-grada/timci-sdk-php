@@ -3,9 +3,9 @@
 declare(strict_types=1);
 
 /*
- * How to handle failures: read the error, and retry a write safely.
+ * Cómo manejar los fallos: leer el error y reintentar una escritura de forma segura.
  *
- *   php examples/06-errors-and-retries.php
+ *   php examples/06-errores-y-reintentos.php
  */
 
 use Grada\TimciApi\ApiException;
@@ -13,9 +13,9 @@ use Grada\TimciApi\Api\CustomersApi;
 use Grada\TimciApi\Model\CreateCustomerRequest;
 use Grada\TimciApi\Model\CustomerContactInput;
 
-require __DIR__ . '/_bootstrap.php'; // gives $config and $tenantId
+require __DIR__ . '/_bootstrap.php'; // aporta $config y $tenantId
 
-/** The error body, decoded: [['code' => 'VALIDATION', 'message' => '...', 'source' => 'name'], ...] */
+/** El cuerpo del error, decodificado: [['code' => 'VALIDATION', 'message' => '...', 'source' => 'name'], ...] */
 function errorsOf(ApiException $e): array
 {
     $body = json_decode((string) $e->getResponseBody(), true);
@@ -25,12 +25,12 @@ function errorsOf(ApiException $e): array
 
 $customersApi = new CustomersApi(null, $config);
 
-// An invalid request: required fields are missing, so the API answers 400 and says which field.
+// Un pedido inválido: faltan campos obligatorios, así que la API responde 400 e indica cuál.
 try {
     $customersApi->createCustomer(
         tenant_id: $tenantId,
         idempotency_key: newIdempotencyKey(),
-        create_customer_request: new CreateCustomerRequest(['name' => 'Incomplete customer']),
+        create_customer_request: new CreateCustomerRequest(['name' => 'Cliente incompleto']),
     );
 } catch (ApiException $e) {
     echo 'HTTP ' . $e->getCode() . "\n";           // 400
@@ -40,9 +40,9 @@ try {
 }
 
 /**
- * Retry a write that may or may not have reached the server (timeout, dropped connection, 5xx).
- * The SAME $idempotencyKey goes on every attempt: the API runs the operation at most once and
- * answers the retries with the stored result.
+ * Reintenta una escritura que puede haber llegado o no al servidor (timeout, conexión cortada, 5xx).
+ * La MISMA $idempotencyKey va en cada intento: la API ejecuta la operación a lo sumo una vez y
+ * responde los reintentos con el resultado guardado.
  */
 function withRetries(callable $send, int $attempts = 4): mixed
 {
@@ -51,24 +51,24 @@ function withRetries(callable $send, int $attempts = 4): mixed
             return $send();
         } catch (ApiException $e) {
             $status = $e->getCode();
-            // 0 = no answer at all (network); 409 IDEMPOTENCY_IN_PROGRESS = the first try is still running; 5xx = server failure.
+            // 0 = sin respuesta (red); 409 IDEMPOTENCY_IN_PROGRESS = el primer intento sigue en curso; 5xx = falla del servidor.
             $retryable = $status === 0 || $status >= 500
                 || ($status === 409 && (errorsOf($e)[0]['code'] ?? '') === 'IDEMPOTENCY_IN_PROGRESS');
             if (!$retryable || $attempt >= $attempts) {
-                throw $e;                              // 4xx: fix the request, do not retry
+                throw $e;                              // 4xx: corrija el pedido, no reintente
             }
-            sleep(2 ** ($attempt - 1));                // wait 1, 2, 4 seconds
+            sleep(2 ** ($attempt - 1));                // espera 1, 2, 4 segundos
         }
     }
 }
 
 $customer = $customersApi->listCustomers(tenant_id: $tenantId, range: '[0,0]')[0];
 
-$idempotencyKey = newIdempotencyKey(); // created ONCE, before the first attempt
+$idempotencyKey = newIdempotencyKey(); // se crea UNA vez, antes del primer intento
 withRetries(fn () => $customersApi->addCustomerContact(
     tenant_id: $tenantId,
     id: $customer->getId(),
-    idempotency_key: $idempotencyKey,   // the same value on every attempt
-    customer_contact_input: new CustomerContactInput(['name' => 'Billing', 'email' => 'billing@acme.example']),
+    idempotency_key: $idempotencyKey,   // el mismo valor en cada intento
+    customer_contact_input: new CustomerContactInput(['name' => 'Facturación', 'email' => 'billing@acme.example']),
 ));
-echo "Contact added to {$customer->getName()}\n";
+echo "Contacto agregado a {$customer->getName()}\n";
