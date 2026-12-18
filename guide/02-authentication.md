@@ -1,5 +1,23 @@
 # 2. Authentication
 
+## How to get your user
+
+You cannot create it yourself: the public API has no way to create users, and the administration of users and roles belongs to Timci. **Ask your Timci contact** and tell them:
+
+1. **Which organization** the integration works for.
+2. **What your system will do** (for example "create customers, issue sales and register collections", or "only read current accounts").
+3. **Who receives the credentials** on your side.
+
+You receive an email and a password. Timci creates **one user per integration** and gives it the `integrator` role, which is meant for external systems. What it covers:
+
+| It can | It cannot (answers `403`) |
+|---|---|
+| Customers and contacts, the commercial catalog (items and price lists), sales, debits, credits and collections (including register, void and delete drafts), subscriptions, current accounts, documents, resending notices. | Change the data of your own organization, its payment options or its overdue-notice policies. |
+| Read taxes, countries, currencies, document types, your organization and its monetary policies. | Create or change monetary policies; activate or deactivate your organization. |
+| | Read mail bounces or alerts; manage users, roles, permissions or organizations. |
+
+Store the password in a secret manager or an environment variable, never in the repository. The API has no operation to change a password: to rotate it, or if you think it leaked, tell Timci. They deactivate the user or set a new password. If a call you need answers `403`, ask Timci to add the permission to your role (`listMyActionCodes`, below, shows what your user has); a workaround does not exist.
+
 ## The model
 
 You log in with the email and password of a **system user** and receive two tokens:

@@ -12,8 +12,23 @@ PHP client for the **Timci REST API**: accounts receivable for your business. Wi
 
 | You need | What it is |
 |---|---|
-| **A system user** | An email and a password created for your integration. It can only do what its roles allow; anything else answers `403`. |
+| **A system user** | An email and a password created for your integration. See [How to get your user](#how-to-get-your-user). |
 | **Your organization** | Timci calls it a *tenant*. You do not have to be given its id: the first call in the example below asks for it. |
+
+### How to get your user
+
+You cannot sign up for one yourself: the public API has no way to create users. **Timci creates it for you**, so ask your Timci contact. Tell them:
+
+1. **Which organization** (company) the integration works for.
+2. **What your system will do**: for example "create customers, issue sales and register collections", or "only read current accounts". Timci decides what to give you; a short list is easier to approve.
+3. **Who receives the credentials** on your side.
+
+You get an email and a password for a **system user**, one per integration (so it can be cut off without touching the others). Timci gives it the `integrator` role, which is meant for external systems:
+
+- **It can**: customers and contacts, the commercial catalog, sales, debits, credits, collections, subscriptions, current accounts, documents, and reading taxes, countries, currencies, document types and the data of your organization.
+- **It cannot**: change the data of your own organization, its payment options or its monetary policies; read mail bounces or alerts; manage users, roles or organizations. Those calls answer `403`.
+
+If you need something the role does not give, ask Timci; do not look for a workaround. The API has no operation to change a password: keep it in a secret manager or an environment variable (never in the repository), and ask Timci for a new one if you think it has leaked or when you want to rotate it.
 
 ## Install
 

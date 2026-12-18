@@ -6,7 +6,7 @@ By the end of this page you will have logged in and listed your customers from P
 
 - **PHP 8.2 or later**, with the `curl`, `json` and `mbstring` extensions (almost every installation has them).
 - **Composer**.
-- The **email and password of your system user**, which Timci creates for your integration. Nothing else: the API address is already built into the package.
+- The **email and password of your system user**, which Timci creates for your integration (see [how to get it](02-authentication.md#how-to-get-your-user)). Nothing else: the API address is already built into the package.
 
 ## Install
 
