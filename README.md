@@ -1,6 +1,6 @@
 # grada/timci-api-client
 
-> **In English:** PHP client for the **Timci REST API** (accounts receivable). Install it with `composer require grada/timci-api-client:^1.2`. The documentation in this repository is written in **Spanish**, because Timci's customers are Spanish-speaking; class, method and parameter names, error codes and all code are in English, and the generated API reference in [`docs/`](docs) follows the API contract. The code in [`examples/`](examples) is runnable and its comments are in Spanish.
+> **In English:** PHP client for the **Timci REST API** (accounts receivable). Install it with `composer require grada/timci-api-client:^1.3`. The documentation in this repository is written in **Spanish**, because Timci's customers are Spanish-speaking; class, method and parameter names, error codes and all code are in English, and the generated API reference in [`docs/`](docs) follows the API contract. The code in [`examples/`](examples) is runnable and its comments are in Spanish.
 
 Cliente PHP de la **API REST de Timci**: cuentas a cobrar para su negocio. Con él, su sistema puede administrar clientes y el catálogo comercial, emitir ventas, débitos y créditos, registrar cobros e imputarlos a lo que cada cliente debe, leer cuentas corrientes y descargar los documentos que emite Timci.
 
@@ -28,14 +28,14 @@ Usted no puede crearlo: la API pública no tiene forma de crear usuarios. **Lo c
 Recibirá un correo y una contraseña de un **usuario de sistema**, uno por integración (así se puede dar de baja uno sin afectar a los demás). Timci le asigna el rol `integrator`, pensado para sistemas externos:
 
 - **Puede**: clientes y contactos, el catálogo comercial, ventas, débitos, créditos, cobros, suscripciones, cuentas corrientes, documentos, y consultar impuestos, países, monedas, tipos de documento y los datos de su organización.
-- **No puede**: cambiar los datos de su propia organización, sus opciones de cobro ni sus políticas monetarias; ver rebotes de correo ni alertas; administrar usuarios, roles ni organizaciones. Esas llamadas responden `403`.
+- **No puede**: cambiar los datos, las opciones de cobro, el logo ni las políticas monetarias de su organización; crear o cambiar países, monedas o tipos de documento; ver rebotes de correo ni alertas; administrar usuarios, roles ni organizaciones. Esas operaciones no están en este SDK.
 
 Si necesita algo que el rol no da, pídaselo a Timci; no busque un rodeo. Guarde la contraseña en un gestor de secretos o en una variable de entorno, nunca en el repositorio.
 
 ## Instalación
 
 ```bash
-composer require grada/timci-api-client:^1.2
+composer require grada/timci-api-client:^1.3
 ```
 
 ## Su primera llamada
@@ -99,7 +99,7 @@ Dos hábitos que evitan casi todos los errores, ambos explicados en la guía:
 
 ## Versiones
 
-La versión de la API va en la URL (`/v1`); un cambio incompatible iría en `/v2`. El `MAJOR.MINOR` de este paquete es el del contrato de la API desde el que se generó; el parche es propio. `^1.2` es seguro dentro de `/v1`. Qué cambió en cada versión: [CHANGELOG.md](CHANGELOG.md).
+La versión de la API va en la URL (`/v1`); un cambio incompatible iría en `/v2`. El `MAJOR.MINOR` de este paquete es el del contrato de la API desde el que se generó; el parche es propio. `^1.3` es seguro dentro de `/v1`. La única excepción fue pasar de `1.2` a `1.3`, que quitó los métodos que el rol `integrator` nunca podía usar. Qué cambió en cada versión: [CHANGELOG.md](CHANGELOG.md).
 
 ## Desarrollar este paquete
 

@@ -91,6 +91,6 @@ Hay una función para reintentar en [Errores](05-errores.md#reintentar).
 - «El mismo pedido» significa la misma operación, la misma ruta, la misma consulta y el mismo cuerpo. Si cambia el cuerpo, es otro pedido.
 - **Una respuesta 4xx también se guarda**: si repite la misma clave y el mismo pedido después de corregir la causa en otro lado, recibe el error guardado durante 24 horas. Después de un `400`, corrija el pedido y use una clave **nueva**.
 - Las respuestas `401`, `403`, `429` y `5xx` **no** se guardan, así que se puede reintentar con la misma clave después de ellas.
-- En las cargas de archivos (la importación de clientes, el logo) use siempre una clave nueva para un archivo nuevo.
+- En las cargas de archivos (la importación de clientes) use siempre una clave nueva para un archivo nuevo.
 
 Siguiente: [5. Errores](05-errores.md).

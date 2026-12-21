@@ -13,7 +13,7 @@ Al terminar esta página habrá iniciado sesión y listado sus clientes desde PH
 En su proyecto:
 
 ```bash
-composer require grada/timci-api-client:^1.2
+composer require grada/timci-api-client:^1.3
 ```
 
 Cargue el autoloader de Composer una sola vez, al comienzo de su programa:

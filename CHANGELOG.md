@@ -2,6 +2,15 @@
 
 La versión del contrato `MAJOR.MINOR` es la del SDK; vea el README, sección *Versiones*.
 
+## 1.3.0 - 2026-12-21
+
+- **Cambio incompatible:** se quitan 26 métodos que el rol `integrator` nunca podía usar (respondían `403`), con sus modelos. Es una excepción a la regla de versiones, hecha mientras nadie usaba el paquete.
+  - `CountriesApi`, `CurrenciesApi`, `DocumentTypesApi` y `MonetaryPoliciesApi`: crear, modificar, activar y desactivar.
+  - `EntitiesApi`: `updateEntity`, `updatePaymentOption`, `activatePaymentOption`, `deactivatePaymentOption`.
+  - `DocumentsApi`: `uploadDocumentLogo`, `deleteDocumentLogo`.
+  - `NotificationsApi`: `listEmailBounces`, `getEmailBounce`, `acknowledgeEmailBounce`.
+  - `AccountsReceivableApi`: `listEmailDeliveryAlerts`.
+
 ## 1.2.3 - 2026-12-18
 
 - **Documentación:** la guía de convenciones ya no dice que el orden entre filas iguales no está garantizado. La API desempata ahora por `id`, en la misma dirección que el orden pedido, así que las páginas de un listado no repiten ni saltan filas. Antes, con un campo de orden con valores repetidos (por ejemplo `name`), una fila podía salir en dos páginas y otra en ninguna.
