@@ -6,7 +6,6 @@ All URIs are relative to https://api.timci.global, except if the operation defin
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**deleteDocumentLogo()**](DocumentsApi.md#deleteDocumentLogo) | **DELETE** /v1/tenants/{tenantId}/entities/{entityId}/document-branding/logo | Delete entity document logo |
 | [**downloadDocumentLogoContent()**](DocumentsApi.md#downloadDocumentLogoContent) | **GET** /v1/tenants/{tenantId}/entities/{entityId}/document-branding/logo/content | Download entity document logo bytes |
 | [**downloadDocumentPdf()**](DocumentsApi.md#downloadDocumentPdf) | **GET** /v1/tenants/{tenantId}/documents/{documentId}/content | Download document PDF |
 | [**getDocument()**](DocumentsApi.md#getDocument) | **GET** /v1/tenants/{tenantId}/documents/{documentId} | Get document by id |
@@ -17,71 +16,8 @@ All URIs are relative to https://api.timci.global, except if the operation defin
 | [**retryDocument()**](DocumentsApi.md#retryDocument) | **POST** /v1/tenants/{tenantId}/documents/{documentId}/retry | Retry failed document issue |
 | [**retryDocuments()**](DocumentsApi.md#retryDocuments) | **POST** /v1/tenants/{tenantId}/documents/retry-batch | Retry multiple failed documents |
 | [**skipDocument()**](DocumentsApi.md#skipDocument) | **POST** /v1/tenants/{tenantId}/documents/{documentId}/skip | Skip document issue |
-| [**uploadDocumentLogo()**](DocumentsApi.md#uploadDocumentLogo) | **PUT** /v1/tenants/{tenantId}/entities/{entityId}/document-branding/logo | Upload entity document logo (multipart, field &#x60;file&#x60;) |
 | [**upsertDocumentTemplate()**](DocumentsApi.md#upsertDocumentTemplate) | **PUT** /v1/tenants/{tenantId}/document-templates | Upsert entity document template |
 
-
-## `deleteDocumentLogo()`
-
-```php
-deleteDocumentLogo($idempotency_key, $tenant_id, $entity_id): \Grada\TimciApi\Model\OkResult
-```
-
-Delete entity document logo
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: bearerAuth
-$config = Grada\TimciApi\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new Grada\TimciApi\Api\DocumentsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$idempotency_key = 'idempotency_key_example'; // string | Required on this write route. A client-generated key (1 to 255 printable ASCII characters, UUID recommended), reused only to retry the same request. Valid 24 hours, per tenant and user. Errors: 400 IDEMPOTENCY_KEY_REQUIRED / IDEMPOTENCY_KEY_INVALID, 422 IDEMPOTENCY_KEY_MISMATCH, 409 IDEMPOTENCY_IN_PROGRESS (retry later with the same key), 409 IDEMPOTENCY_RESPONSE_UNAVAILABLE (do not retry). A replayed response carries `Idempotent-Replayed: true`.
-$tenant_id = 'tenant_id_example'; // string
-$entity_id = 'entity_id_example'; // string
-
-try {
-    $result = $apiInstance->deleteDocumentLogo($idempotency_key, $tenant_id, $entity_id);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling DocumentsApi->deleteDocumentLogo: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **idempotency_key** | **string**| Required on this write route. A client-generated key (1 to 255 printable ASCII characters, UUID recommended), reused only to retry the same request. Valid 24 hours, per tenant and user. Errors: 400 IDEMPOTENCY_KEY_REQUIRED / IDEMPOTENCY_KEY_INVALID, 422 IDEMPOTENCY_KEY_MISMATCH, 409 IDEMPOTENCY_IN_PROGRESS (retry later with the same key), 409 IDEMPOTENCY_RESPONSE_UNAVAILABLE (do not retry). A replayed response carries &#x60;Idempotent-Replayed: true&#x60;. | |
-| **tenant_id** | **string**|  | |
-| **entity_id** | **string**|  | |
-
-### Return type
-
-[**\Grada\TimciApi\Model\OkResult**](../Model/OkResult.md)
-
-### Authorization
-
-[bearerAuth](../../README.md#bearerAuth)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
 
 ## `downloadDocumentLogoContent()`
 
@@ -685,68 +621,6 @@ try {
 ### Return type
 
 [**\Grada\TimciApi\Model\IssuedDocument**](../Model/IssuedDocument.md)
-
-### Authorization
-
-[bearerAuth](../../README.md#bearerAuth)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
-## `uploadDocumentLogo()`
-
-```php
-uploadDocumentLogo($idempotency_key, $tenant_id, $entity_id): \Grada\TimciApi\Model\UploadDocumentLogo200Response
-```
-
-Upload entity document logo (multipart, field `file`)
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: bearerAuth
-$config = Grada\TimciApi\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new Grada\TimciApi\Api\DocumentsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$idempotency_key = 'idempotency_key_example'; // string | Required on this write route. A client-generated key (1 to 255 printable ASCII characters, UUID recommended), reused only to retry the same request. Valid 24 hours, per tenant and user. Errors: 400 IDEMPOTENCY_KEY_REQUIRED / IDEMPOTENCY_KEY_INVALID, 422 IDEMPOTENCY_KEY_MISMATCH, 409 IDEMPOTENCY_IN_PROGRESS (retry later with the same key), 409 IDEMPOTENCY_RESPONSE_UNAVAILABLE (do not retry). A replayed response carries `Idempotent-Replayed: true`.
-$tenant_id = 'tenant_id_example'; // string
-$entity_id = 'entity_id_example'; // string
-
-try {
-    $result = $apiInstance->uploadDocumentLogo($idempotency_key, $tenant_id, $entity_id);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling DocumentsApi->uploadDocumentLogo: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **idempotency_key** | **string**| Required on this write route. A client-generated key (1 to 255 printable ASCII characters, UUID recommended), reused only to retry the same request. Valid 24 hours, per tenant and user. Errors: 400 IDEMPOTENCY_KEY_REQUIRED / IDEMPOTENCY_KEY_INVALID, 422 IDEMPOTENCY_KEY_MISMATCH, 409 IDEMPOTENCY_IN_PROGRESS (retry later with the same key), 409 IDEMPOTENCY_RESPONSE_UNAVAILABLE (do not retry). A replayed response carries &#x60;Idempotent-Replayed: true&#x60;. | |
-| **tenant_id** | **string**|  | |
-| **entity_id** | **string**|  | |
-
-### Return type
-
-[**\Grada\TimciApi\Model\UploadDocumentLogo200Response**](../Model/UploadDocumentLogo200Response.md)
 
 ### Authorization
 

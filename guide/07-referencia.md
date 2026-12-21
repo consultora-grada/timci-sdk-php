@@ -13,12 +13,12 @@ Cada clase `…Api` agrupa un área. Su página en `docs/Api` lista todos sus m�
 |---|---|---|---|
 | Inicio de sesión, renovación, quién soy | `AuthenticationApi` | [docs](../docs/Api/AuthenticationApi.md) | [Autenticación](02-autenticacion.md) |
 | Organizaciones y permisos de mi usuario | `AuthorizationApi` | [docs](../docs/Api/AuthorizationApi.md) | [Primera llamada](01-primera-llamada.md) |
-| Su organización (entidad), opciones de cobro | `EntitiesApi` | [docs](../docs/Api/EntitiesApi.md) | [Recetas](06-recetas.md#preparación-encontrar-los-ids-que-va-a-necesitar) |
+| Su organización (entidad) y sus opciones de cobro (solo lectura) | `EntitiesApi` | [docs](../docs/Api/EntitiesApi.md) | [Recetas](06-recetas.md#preparación-encontrar-los-ids-que-va-a-necesitar) |
 | Clientes y sus contactos | `CustomersApi` | [docs](../docs/Api/CustomersApi.md) | [Clientes](06-recetas.md#clientes) |
 | Importación de clientes desde Excel | `CustomersApi`, `ImportJobsApi` | [docs](../docs/Api/ImportJobsApi.md) | [Importar](06-recetas.md#importar-muchos-clientes-desde-excel) |
 | Productos y servicios | `SellableItemsApi` | [docs](../docs/Api/SellableItemsApi.md) | catálogo |
 | Listas de precios y precios | `PriceListsApi`, `PriceListItemsApi` | [docs](../docs/Api/PriceListsApi.md) | catálogo |
-| Reglas de interés y descuento | `MonetaryPoliciesApi` | [docs](../docs/Api/MonetaryPoliciesApi.md) | [Facturar una venta](06-recetas.md#facturar-una-venta) |
+| Reglas de interés y descuento (solo lectura) | `MonetaryPoliciesApi` | [docs](../docs/Api/MonetaryPoliciesApi.md) | [Facturar una venta](06-recetas.md#facturar-una-venta) |
 | Ventas | `SalesApi` | [docs](../docs/Api/SalesApi.md) | [Facturar una venta](06-recetas.md#facturar-una-venta) |
 | Débitos | `DebitsApi` | [docs](../docs/Api/DebitsApi.md) | [Débitos y créditos](06-recetas.md#débitos-y-créditos) |
 | Créditos | `CreditsApi` | [docs](../docs/Api/CreditsApi.md) | [Débitos y créditos](06-recetas.md#débitos-y-créditos) |
@@ -26,11 +26,11 @@ Cada clase `…Api` agrupa un área. Su página en `docs/Api` lista todos sus m�
 | Tipo de cambio a proponer | `FxQuoteApi` | [docs](../docs/Api/FxQuoteApi.md) | antes de registrar |
 | Saldos, movimientos, propuestas de imputación, estado de cuenta | `CurrentAccountsApi` | [docs](../docs/Api/CurrentAccountsApi.md) | [Cuenta corriente](06-recetas.md#ver-qué-debe-un-cliente) |
 | Facturación recurrente | `SubscriptionsApi` | [docs](../docs/Api/SubscriptionsApi.md) | [Suscripciones](06-recetas.md#suscripciones-facturación-recurrente) |
-| Documentos emitidos, PDF, logo y plantillas | `DocumentsApi` | [docs](../docs/Api/DocumentsApi.md) | [Documentos](06-recetas.md#documentos-y-pdf) |
+| Documentos emitidos, PDF, logo (solo lectura) y plantillas | `DocumentsApi` | [docs](../docs/Api/DocumentsApi.md) | [Documentos](06-recetas.md#documentos-y-pdf) |
 | Impuestos | `TaxesApi` | [docs](../docs/Api/TaxesApi.md) | antes de crear una venta |
-| Correos enviados a los clientes, rebotes | `NotificationsApi` | [docs](../docs/Api/NotificationsApi.md) | seguimiento |
-| Países, monedas, tipos de documento | `CountriesApi`, `CurrenciesApi`, `DocumentTypesApi` | [docs](../docs/Api) | [Preparación](06-recetas.md#preparación-encontrar-los-ids-que-va-a-necesitar) |
-| Alertas pendientes y avance de la configuración | `AccountsReceivableApi` | [docs](../docs/Api/AccountsReceivableApi.md) | monitoreo |
+| Correos enviados a los clientes | `NotificationsApi` | [docs](../docs/Api/NotificationsApi.md) | seguimiento |
+| Países, monedas, tipos de documento (solo lectura) | `CountriesApi`, `CurrenciesApi`, `DocumentTypesApi` | [docs](../docs/Api) | [Preparación](06-recetas.md#preparación-encontrar-los-ids-que-va-a-necesitar) |
+| Avance de la configuración | `AccountsReceivableApi` | [docs](../docs/Api/AccountsReceivableApi.md) | monitoreo |
 
 ## Cómo se nombra un método
 

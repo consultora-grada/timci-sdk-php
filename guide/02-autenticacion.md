@@ -10,10 +10,10 @@ Usted no puede crearlo: la API pública no tiene forma de crear usuarios, y la a
 
 Recibirá un correo y una contraseña. Timci crea **un usuario por integración** y le asigna el rol `integrator`, pensado para sistemas externos. Qué cubre:
 
-| Puede | No puede (responde `403`) |
+| Puede | No puede (no está en este SDK) |
 |---|---|
-| Clientes y contactos, el catálogo comercial (ítems y listas de precios), ventas, débitos, créditos y cobros (incluso registrar, anular y borrar borradores), suscripciones, cuentas corrientes, documentos, reenviar avisos. | Cambiar los datos de su propia organización, sus opciones de cobro ni sus políticas de aviso por mora. |
-| Consultar impuestos, países, monedas, tipos de documento, su organización y sus políticas monetarias. | Crear o cambiar políticas monetarias; activar o desactivar su organización. |
+| Clientes y contactos, el catálogo comercial (ítems y listas de precios), ventas, débitos, créditos y cobros (incluso registrar, anular y borrar borradores), suscripciones, cuentas corrientes, documentos, reenviar avisos. | Cambiar los datos, las opciones de cobro, el logo o las políticas monetarias de su organización. |
+| Consultar impuestos, países, monedas, tipos de documento, su organización y sus políticas monetarias. | Crear o cambiar países, monedas o tipos de documento. |
 | | Ver rebotes de correo ni alertas; administrar usuarios, roles, permisos ni organizaciones. |
 
 Guarde la contraseña en un gestor de secretos o en una variable de entorno, nunca en el repositorio. Si una llamada que necesita responde `403`, pídale a Timci que agregue el permiso a su rol (`listMyActionCodes`, más abajo, muestra lo que tiene su usuario); no existe un rodeo.
