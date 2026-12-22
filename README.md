@@ -1,6 +1,6 @@
 # grada/timci-api-client
 
-> **In English:** PHP client for the **Timci REST API** (accounts receivable). Install it with `composer require grada/timci-api-client:^1.3`. The documentation in this repository is written in **Spanish**, because Timci's customers are Spanish-speaking; class, method and parameter names, error codes and all code are in English, and the generated API reference in [`docs/`](docs) follows the API contract. The code in [`examples/`](examples) is runnable and its comments are in Spanish.
+> **In English:** PHP client for the **Timci REST API** (accounts receivable). Install it with `composer require grada/timci-api-client:^1.4`. The documentation in this repository is written in **Spanish**, because Timci's customers are Spanish-speaking; class, method and parameter names, error codes and all code are in English, and the generated API reference in [`docs/`](docs) follows the API contract. The code in [`examples/`](examples) is runnable and its comments are in Spanish.
 
 Cliente PHP de la **API REST de Timci**: cuentas a cobrar para su negocio. Con él, su sistema puede administrar clientes y el catálogo comercial, emitir ventas, débitos y créditos, registrar cobros e imputarlos a lo que cada cliente debe, leer cuentas corrientes y descargar los documentos que emite Timci.
 
@@ -35,7 +35,7 @@ Si necesita algo que el rol no da, pídaselo a Timci; no busque un rodeo. Guarde
 ## Instalación
 
 ```bash
-composer require grada/timci-api-client:^1.3
+composer require grada/timci-api-client:^1.4
 ```
 
 ## Su primera llamada
@@ -99,7 +99,7 @@ Dos hábitos que evitan casi todos los errores, ambos explicados en la guía:
 
 ## Versiones
 
-La versión de la API va en la URL (`/v1`); un cambio incompatible iría en `/v2`. El `MAJOR.MINOR` de este paquete es el del contrato de la API desde el que se generó; el parche es propio. `^1.3` es seguro dentro de `/v1`. La única excepción fue pasar de `1.2` a `1.3`, que quitó los métodos que el rol `integrator` nunca podía usar. Qué cambió en cada versión: [CHANGELOG.md](CHANGELOG.md).
+La versión de la API va en la URL (`/v1`); un cambio incompatible iría en `/v2`. El `MAJOR.MINOR` de este paquete es el del contrato de la API desde el que se generó; el parche es propio. `^1.4` es seguro dentro de `/v1`. La única excepción fue pasar de `1.2` a `1.3`, que quitó los métodos que el rol `integrator` nunca podía usar. Qué cambió en cada versión: [CHANGELOG.md](CHANGELOG.md).
 
 ## Desarrollar este paquete
 

@@ -14,5 +14,6 @@ Name | Type | Description | Notes
 **notify_debits** | **bool** |  | [optional]
 **notify_collections** | **bool** |  | [optional]
 **notify_overdue_payments** | **bool** |  | [optional]
+**notify_price_changes** | **bool** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

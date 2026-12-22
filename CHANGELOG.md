@@ -2,6 +2,10 @@
 
 La versión del contrato `MAJOR.MINOR` es la del SDK; vea el README, sección *Versiones*.
 
+## 1.4.0 - 2026-12-22
+
+- **Nuevo:** los contactos de un cliente tienen la casilla `notifyPriceChanges` («Avisar cambios de precio»), en `CustomerContact`, `CustomerContactInput`, `UpdateCustomerContactRequest` y `ReplaceCustomerContactInput`. Es opcional en todas las operaciones, también al reemplazar los contactos de un cliente (donde las otras cinco casillas siguen siendo obligatorias). Si no la envía, un contacto nuevo queda en `true` y uno existente conserva su valor: su sistema no necesita cambiar nada.
+
 ## 1.3.0 - 2026-12-21
 
 - **Cambio incompatible:** se quitan 26 métodos que el rol `integrator` nunca podía usar (respondían `403`), con sus modelos. Es una excepción a la regla de versiones, hecha mientras nadie usaba el paquete.
